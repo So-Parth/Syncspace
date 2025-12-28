@@ -1,6 +1,4 @@
-// client/src/types/canvas.ts
-
-export type ToolType = 'select' | 'hand' | 'pen' | 'rect' | 'circle' | 'text' | 'image';
+export type ToolType = 'select' | 'hand' | 'pen' | 'rect' | 'circle' | 'text' | 'image' | 'eraser';
 
 export interface BaseShape {
   id: string;
@@ -29,4 +27,29 @@ export interface LineShape extends BaseShape {
   points: number[];
 }
 
-export type CanvasItem = RectangleShape | CircleShape | LineShape;
+export interface EraserShape extends BaseShape {
+  type: 'eraser';
+  points: number[];
+}
+
+
+
+// [NEW] Text Shape Definition
+export interface TextShape extends BaseShape {
+  type: 'text';
+  text: string;
+  fontSize: number;
+  fontFamily: string;
+}
+
+// [NEW] Image Shape Definition
+export interface ImageShape extends BaseShape {
+  type: 'image';
+  width: number;
+  height: number;
+  dataUrl: string; // Used for saving/loading JSON
+  imageElement?: HTMLImageElement; // Used for rendering in Konva (runtime only)
+}
+
+// [UPDATED] Union Type includes TextShape and ImageShape
+export type CanvasItem = RectangleShape | CircleShape | LineShape | EraserShape | TextShape | ImageShape;

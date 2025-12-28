@@ -38,7 +38,8 @@ function App() {
         {/* We pass the state DOWN so the board knows what to draw */}
         <Whiteboard 
           tool={activeTool} 
-          color={activeColor} 
+          color={activeColor}
+          socket={socket}
         />
         
         {/* Optional: Connection Status Overlay */}
