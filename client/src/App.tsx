@@ -1,13 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
-import { Whiteboard } from '../components/whiteboard';
+import { Whiteboard } from './components/WhiteboardCanvas'; // Renamed to fix casing issue
+import { SyncSpaceLayout } from './components/SyncSpaceLayout';
 
-// Initialize socket outside component to prevent reconnection loops
+// 1. Initialize Socket
 const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 const socket = io(SERVER_URL);
 
 function App() {
+  // 2. Connection State
   const [isConnected, setIsConnected] = useState(socket.connected);
+
+  // 3. Tool & Color State (Lifting State Up)
+  // This controls what happens when you click the toolbar buttons
+  const [activeTool, setActiveTool] = useState('select');
+  const [activeColor, setActiveColor] = useState('#2e2e2eff');
 
   useEffect(() => {
     socket.on('connect', () => setIsConnected(true));
@@ -20,30 +27,38 @@ function App() {
   }, []);
 
   return (
-    <div style={{ padding: '20px', fontFamily: 'sans-serif', textAlign: 'center' }}>
-      <h1>SyncSpace: Unified Concurrency Hub</h1>
-      
-      <div style={{ marginBottom: '20px' }}>
-        <span style={{ 
-          display: 'inline-block', 
-          width: '10px', 
-          height: '10px', 
-          backgroundColor: isConnected ? '#4ade80' : '#ef4444',
-          borderRadius: '50%',
-          marginRight: '8px'
-        }}></span>
-        {isConnected ? "Connected to Hub" : "Reconnecting..."}
-      </div>
-
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        {/* Pass the socket instance to the Whiteboard */}
-        <Whiteboard socket={socket} />
-      </div>
-      
-      <p style={{marginTop: '10px', color: '#666'}}>
-        Open this URL in a second browser window (Incognito) to test sync.
-      </p>
-    </div>
+    // 4. The "Figma" Shell
+    <SyncSpaceLayout
+      activeTool={activeTool}
+      onToolChange={setActiveTool}
+      selectedColor={activeColor}
+      onColorChange={setActiveColor}
+    >
+        {/* 5. The "Konva" Engine */}
+        {/* We pass the state DOWN so the board knows what to draw */}
+        <Whiteboard 
+          tool={activeTool} 
+          color={activeColor} 
+        />
+        
+        {/* Optional: Connection Status Overlay */}
+        {!isConnected && (
+          <div style={{
+            position: 'absolute',
+            bottom: 20,
+            left: 20,
+            background: '#fee2e2',
+            color: '#991b1b',
+            padding: '8px 12px',
+            borderRadius: '8px',
+            fontSize: '12px',
+            fontWeight: 600,
+            zIndex: 50
+          }}>
+            ⚠️ Offline - Reconnecting...
+          </div>
+        )}
+    </SyncSpaceLayout>
   );
 }
 
