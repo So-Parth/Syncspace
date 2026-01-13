@@ -1,224 +1,296 @@
-import React, { type ReactNode } from 'react';
+import React, { type ReactNode, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
-  MousePointer2, 
-  Hand, 
-  Square, 
-  Circle, 
-  Type, 
-  Image as ImageIcon, 
-  PenLine, 
-  Minus, 
-  Plus, 
-  Share2, 
   Menu,
-  MoreVertical,
-  Eraser
+  Share2,
+  FileText,
+  FolderOpen,
+  Save,
+  Download,
+  Home
 } from 'lucide-react';
+import { PropertiesPanel } from './PropertiesPanel';
+import { FloatingToolbar } from './FloatingToolbar';
+import { ZoomControls } from './ZoomControls';
+import { ShareModal } from './ShareModal';
 
 interface LayoutProps {
-  children: ReactNode; // This is where <Whiteboard /> goes
+  children: ReactNode;
   activeTool: string;
   onToolChange: (tool: string) => void;
+  // ... (Style Props remain the same)
   selectedColor: string;
   onColorChange: (color: string) => void;
+  fillColor: string;
+  onFillColorChange: (color: string) => void;
+  customColors: string[];
+  onAddCustomColor: (color: string) => void;
+  hasSelection: boolean;
+  strokeWidth: number;
+  onStrokeWidthChange: (w: number) => void;
+  opacity: number;
+  onOpacityChange: (o: number) => void;
+  fontFamily: string;
+  onFontFamilyChange: (f: string) => void;
+  fontSize: number;
+  onFontSizeChange: (s: number) => void;
+  textAlign: string;
+  onTextAlignChange: (a: string) => void;
+  arrowStart: string;
+  onArrowStartChange: (s: string) => void;
+  arrowEnd: string;
+  onArrowEndChange: (e: string) => void;
+  // MENU ACTIONS
+  onMenuAction: (action: 'new' | 'open' | 'save' | 'export') => void;
+  // Board info
+  boardTitle?: string;
+  onBoardTitleChange?: (title: string) => void;
+  boardId?: number | string;
+  // Zoom
+  scale?: number;
+  onScaleChange?: (scale: number) => void;
 }
 
 export const SyncSpaceLayout: React.FC<LayoutProps> = ({ 
   children, 
   activeTool, 
   onToolChange,
-  selectedColor,
-  onColorChange
+  // ... props
+  selectedColor, onColorChange, fillColor, onFillColorChange, customColors, onAddCustomColor, hasSelection,
+  strokeWidth, onStrokeWidthChange, opacity, onOpacityChange, fontFamily, onFontFamilyChange, fontSize, onFontSizeChange,
+  textAlign, onTextAlignChange, arrowStart, onArrowStartChange, arrowEnd, onArrowEndChange,
+  onMenuAction,
+  boardTitle = 'Untitled Board',
+  onBoardTitleChange,
+  boardId,
+  scale = 1,
+  onScaleChange
 }) => {
-  
-  // Define tools with their icons
-  const tools = [
-    { id: 'select', icon: MousePointer2, label: 'Select' },
-    { id: 'hand', icon: Hand, label: 'Pan' },
-    { id: 'pen', icon: PenLine, label: 'Pen' },
-    { id: 'rect', icon: Square, label: 'Rectangle' },
-    { id: 'circle', icon: Circle, label: 'Circle' },
-    { id: 'text', icon: Type, label: 'Text' },
-    { id: 'image', icon: ImageIcon, label: 'Image' },
-    { id: 'eraser', icon: Eraser, label: 'Eraser' },
-  ];
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
+  const [titleValue, setTitleValue] = useState(boardTitle);
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleTitleSubmit = () => {
+    setIsEditingTitle(false);
+    if (onBoardTitleChange && titleValue.trim()) {
+      onBoardTitleChange(titleValue.trim());
+    }
+  };
 
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#f8f9fa', fontFamily: 'sans-serif' }}>
+    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#ffffff', fontFamily: 'Inter, sans-serif' }}>
       
       {/* 1. TOP HEADER */}
       <header style={{ 
-        height: '60px', 
+        height: '56px', 
         background: 'white', 
         borderBottom: '1px solid #e5e7eb', 
         display: 'flex', 
         alignItems: 'center', 
-        padding: '0 20px', 
+        padding: '0 16px', 
         justifyContent: 'space-between',
         zIndex: 20,
-        boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
       }}>
-        {/* Left: Logo & Status */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-            <button style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '8px', borderRadius: '4px' }}>
-              <Menu size={20} color="#374151" />
-            </button>
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <div style={{ fontWeight: 'bold', fontSize: '16px', color: '#111827', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                   SyncSpace
-                   <span style={{ fontSize: '10px', background: '#dcfce7', color: '#166534', padding: '2px 8px', borderRadius: '10px', fontWeight: '600' }}>ONLINE</span>
-                </div>
+        {/* Left: Logo, Menu & Board Name */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* Logo - Links to Dashboard */}
+            <Link to="/dashboard" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ 
+                width: 32, height: 32, borderRadius: '8px', 
+                background: 'linear-gradient(135deg, #3b82f6, #2563eb)', 
+                display: 'flex', alignItems: 'center', justifyContent: 'center' 
+              }}>
+                <Home size={16} color="white" />
+              </div>
+              <span style={{ fontWeight: 700, fontSize: '16px', color: '#111827', letterSpacing: '-0.3px' }}>SyncSpace</span>
+            </Link>
+            
+            <div style={{ height: '20px', width: '1px', background: '#e5e7eb' }}></div>
+
+            {/* Menu Button (Icon Only) */}
+            <div className="relative">
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  style={{ 
+                    border: 'none', 
+                    background: isMenuOpen ? '#f3f4f6' : 'transparent', 
+                    cursor: 'pointer', 
+                    padding: '8px', 
+                    borderRadius: '6px',
+                    display: 'flex', 
+                    alignItems: 'center',
+                    color: '#6b7280'
+                  }}
+                  title="Menu"
+                >
+                  <Menu size={18} />
+                </button>
+                
+                {/* DROPDOWN MENU - Redesigned */}
+                {isMenuOpen && (
+                  <>
+                  <div className="fixed inset-0 z-10" onClick={() => setIsMenuOpen(false)} />
+                  <div style={{
+                    position: 'absolute', top: '44px', left: 0, width: '180px',
+                    background: 'white', border: '1px solid #e5e7eb', borderRadius: '10px',
+                    boxShadow: '0 10px 40px rgba(0,0,0,0.12)', zIndex: 20, padding: '6px', overflow: 'hidden'
+                  }}>
+                     <button onClick={() => { onMenuAction('new'); setIsMenuOpen(false) }} 
+                       style={{ width: '100%', padding: '10px 12px', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '6px', fontSize: '13px', color: '#374151', display: 'flex', alignItems: 'center', gap: '10px' }}
+                       onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                       <FileText size={15} /> New Board
+                     </button>
+                     <button onClick={() => { onMenuAction('open'); setIsMenuOpen(false) }} 
+                       style={{ width: '100%', padding: '10px 12px', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '6px', fontSize: '13px', color: '#374151', display: 'flex', alignItems: 'center', gap: '10px' }}
+                       onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                       <FolderOpen size={15} /> Open...
+                     </button>
+                     <div style={{ height: '1px', background: '#f3f4f6', margin: '4px 0' }} />
+                     <button onClick={() => { onMenuAction('save'); setIsMenuOpen(false) }} 
+                       style={{ width: '100%', padding: '10px 12px', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '6px', fontSize: '13px', color: '#374151', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '10px' }}
+                       onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                       <Save size={15} /> Save
+                     </button>
+                     <button onClick={() => { onMenuAction('export'); setIsMenuOpen(false) }} 
+                       style={{ width: '100%', padding: '10px 12px', textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: '6px', fontSize: '13px', color: '#374151', display: 'flex', alignItems: 'center', gap: '10px' }}
+                       onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                       onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                       <Download size={15} /> Export Image
+                     </button>
+                  </div>
+                  </>
+                )}
             </div>
-            <div style={{ height: '24px', width: '1px', background: '#e5e7eb', margin: '0 5px' }}></div>
-            <div style={{ fontSize: '14px', color: '#4b5563', background: '#f3f4f6', padding: '4px 12px', borderRadius: '6px' }}>
-              Project Alpha / Board 1
-            </div>
+
+            <div style={{ height: '20px', width: '1px', background: '#e5e7eb' }}></div>
+
+            {/* Editable Board Name */}
+            {isEditingTitle ? (
+              <input
+                type="text"
+                value={titleValue}
+                onChange={e => setTitleValue(e.target.value)}
+                onBlur={handleTitleSubmit}
+                onKeyDown={e => e.key === 'Enter' && handleTitleSubmit()}
+                autoFocus
+                style={{
+                  fontSize: '14px', color: '#111827', background: '#f9fafb',
+                  border: '1px solid #d1d5db', borderRadius: '6px', padding: '4px 8px',
+                  outline: 'none', width: '180px'
+                }}
+              />
+            ) : (
+              <button
+                onClick={() => setIsEditingTitle(true)}
+                style={{
+                  fontSize: '14px', color: '#374151', background: 'transparent',
+                  border: 'none', cursor: 'pointer', padding: '4px 8px', borderRadius: '4px'
+                }}
+                onMouseEnter={e => e.currentTarget.style.background = '#f9fafb'}
+                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+              >
+                {boardTitle}
+              </button>
+            )}
         </div>
 
         {/* Right: Avatars & Share */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            {/* Fake Avatars */}
-            <div style={{ display: 'flex', marginRight: '8px' }}>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#3b82f6', border: '2px solid white', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '10px', fontWeight: 'bold' }}>JD</div>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#ef4444', border: '2px solid white', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '10px', fontWeight: 'bold' }}>AS</div>
-                <div style={{ width: 32, height: 32, borderRadius: '50%', background: '#e5e7eb', border: '2px solid white', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6b7280', fontSize: '10px', fontWeight: 'bold' }}>+3</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            {/* User Avatars */}
+            <div style={{ display: 'flex' }}>
+                <div style={{ width: 30, height: 30, borderRadius: '50%', background: '#3b82f6', border: '2px solid white', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '10px', fontWeight: 600 }}>JD</div>
+                <div style={{ width: 30, height: 30, borderRadius: '50%', background: '#ef4444', border: '2px solid white', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontSize: '10px', fontWeight: 600 }}>AS</div>
+                <div style={{ width: 30, height: 30, borderRadius: '50%', background: '#e5e7eb', border: '2px solid white', marginLeft: -8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#6b7280', fontSize: '10px', fontWeight: 600 }}>+3</div>
             </div>
             
-            <button style={{ 
-              background: '#2563eb', 
-              color: 'white', 
-              padding: '8px 16px', 
-              borderRadius: '6px', 
-              border: 'none', 
-              fontSize: '14px', 
-              fontWeight: '500',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              transition: 'background 0.2s'
-            }}>
-              <Share2 size={16} /> Share
-            </button>
-            
-            <button style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '4px' }}>
-               <MoreVertical size={20} color="#6b7280" />
+            {/* Blue Share Button */}
+            <button 
+              onClick={() => setIsShareModalOpen(true)}
+              style={{ 
+                background: '#3b82f6', 
+                color: 'white', 
+                padding: '8px 14px', 
+                borderRadius: '8px', 
+                border: 'none', 
+                fontSize: '13px', 
+                fontWeight: 600, 
+                cursor: 'pointer',
+                display: 'flex', alignItems: 'center', gap: '6px',
+                transition: 'background 0.15s'
+              }}
+              onMouseEnter={e => e.currentTarget.style.background = '#2563eb'}
+              onMouseLeave={e => e.currentTarget.style.background = '#3b82f6'}>
+              <Share2 size={14} /> Share
             </button>
         </div>
       </header>
 
       {/* 2. MAIN WORKSPACE */}
       <div style={{ position: 'relative', flex: 1, overflow: 'hidden' }}>
-        
-        {/* --- THE CANVAS ENGINE --- */}
-        <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
+        {/* CANVAS BACKGROUND - PURE WHITE */}
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0, backgroundColor: '#ffffff' }}>
             {children} 
         </div>
 
         {/* --- UI OVERLAY --- */}
         
         {/* FLOATING TOOLBAR */}
-        <div style={{ 
-            position: 'absolute', 
-            top: 20, 
-            left: '50%', 
-            transform: 'translateX(-50%)', 
-            background: 'white', 
-            padding: '6px', 
-            borderRadius: '12px', 
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-            border: '1px solid #e5e7eb',
-            display: 'flex',
-            gap: '4px',
-            zIndex: 10
-        }}>
-            {tools.map(t => {
-                const Icon = t.icon;
-                const isActive = activeTool === t.id;
-                return (
-                  <button 
-                      key={t.id}
-                      onClick={() => onToolChange(t.id)}
-                      title={t.label}
-                      style={{ 
-                          padding: '10px', 
-                          borderRadius: '8px', 
-                          border: 'none', 
-                          background: isActive ? '#eff6ff' : 'transparent',
-                          color: isActive ? '#2563eb' : '#64748b',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          transition: 'all 0.2s'
-                      }}
-                  >
-                      <Icon size={20} strokeWidth={isActive ? 2.5 : 2} />
-                  </button>
-                );
-            })}
-        </div>
+        <FloatingToolbar 
+          activeTool={activeTool} 
+          onToolChange={onToolChange} 
+        />
 
-        {/* PROPERTIES PANEL (Only visible for tools that need color) */}
-        {(activeTool === 'pen' || activeTool === 'rect' || activeTool === 'circle' || activeTool === 'text') && (
-            <div style={{ 
-                position: 'absolute', 
-                top: 100, 
-                left: 20, 
-                background: 'white', 
-                padding: '16px', 
-                borderRadius: '12px', 
-                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
-                border: '1px solid #e5e7eb',
-                width: '200px',
-                zIndex: 10
-            }}>
-                <h4 style={{ margin: '0 0 12px 0', fontSize: '11px', fontWeight: '700', color: '#9ca3af', letterSpacing: '0.05em' }}>APPEARANCE</h4>
-                
-                <div style={{ marginBottom: '0' }}>
-                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                        {['#000000', '#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#8b5cf6'].map(c => (
-                            <button
-                                key={c}
-                                onClick={() => onColorChange(c)}
-                                style={{
-                                    width: 24, 
-                                    height: 24, 
-                                    borderRadius: '50%', 
-                                    background: c,
-                                    border: selectedColor === c ? '2px solid #111827' : '1px solid #e5e7eb',
-                                    cursor: 'pointer',
-                                    padding: 0,
-                                    boxShadow: selectedColor === c ? '0 0 0 2px white inset' : 'none'
-                                }}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </div>
-        )}
+        {/* PROPERTIES PANEL */}
+        <PropertiesPanel
+          activeTool={activeTool}
+          hasSelection={hasSelection}
+          fillColor={fillColor}
+          onFillColorChange={onFillColorChange}
+          selectedColor={selectedColor}
+          onColorChange={onColorChange}
+          customColors={customColors}
+          onAddCustomColor={onAddCustomColor}
+          strokeWidth={strokeWidth}
+          onStrokeWidthChange={onStrokeWidthChange}
+          opacity={opacity}
+          onOpacityChange={onOpacityChange}
+          fontFamily={fontFamily}
+          onFontFamilyChange={onFontFamilyChange}
+          fontSize={fontSize}
+          onFontSizeChange={onFontSizeChange}
+          textAlign={textAlign}
+          onTextAlignChange={onTextAlignChange}
+          arrowStart={arrowStart}
+          onArrowStartChange={onArrowStartChange}
+          arrowEnd={arrowEnd}
+          onArrowEndChange={onArrowEndChange}
+        />
 
         {/* ZOOM CONTROLS */}
-        <div style={{ 
-          position: 'absolute', 
-          bottom: 20, 
-          right: 20, 
-          background: 'white', 
-          padding: '4px', 
-          borderRadius: '8px', 
-          boxShadow: '0 2px 8px rgba(0,0,0,0.1)', 
-          border: '1px solid #e5e7eb',
-          zIndex: 10, 
-          display: 'flex', 
-          alignItems: 'center', 
-          gap: '4px' 
-        }}>
-             <button style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '6px', borderRadius: '4px', display: 'flex', color: '#4b5563' }}><Minus size={16} /></button>
-             <span style={{ fontSize: '13px', width: '36px', textAlign: 'center', color: '#374151', fontWeight: 500 }}>100%</span>
-             <button style={{ border: 'none', background: 'transparent', cursor: 'pointer', padding: '6px', borderRadius: '4px', display: 'flex', color: '#4b5563' }}><Plus size={16} /></button>
-        </div>
-
+        {onScaleChange && (
+          <ZoomControls
+            scale={scale}
+            onScaleChange={onScaleChange}
+            minScale={0.1}
+            maxScale={3}
+          />
+        )}
       </div>
+
+      {/* SHARE MODAL */}
+      {boardId && (
+        <ShareModal
+          isOpen={isShareModalOpen}
+          onClose={() => setIsShareModalOpen(false)}
+          boardId={boardId}
+          boardTitle={boardTitle}
+        />
+      )}
     </div>
   );
 };

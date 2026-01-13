@@ -1,4 +1,4 @@
-export type ToolType = 'select' | 'hand' | 'pen' | 'rect' | 'circle' | 'text' | 'image' | 'eraser';
+export type ToolType = 'select' | 'hand' | 'pen' | 'rect' | 'circle' | 'text' | 'image' | 'eraser' | 'note' | 'arrow';
 
 export interface BaseShape {
   id: string;
@@ -9,6 +9,7 @@ export interface BaseShape {
   fill?: string;
   stroke?: string;
   strokeWidth?: number;
+  opacity?: number;
 }
 
 export interface RectangleShape extends BaseShape {
@@ -32,9 +33,6 @@ export interface EraserShape extends BaseShape {
   points: number[];
 }
 
-
-
-// [NEW] Text Shape Definition
 export interface TextShape extends BaseShape {
   type: 'text';
   text: string;
@@ -42,7 +40,6 @@ export interface TextShape extends BaseShape {
   fontFamily: string;
 }
 
-// [NEW] Image Shape Definition
 export interface ImageShape extends BaseShape {
   type: 'image';
   width: number;
@@ -51,5 +48,22 @@ export interface ImageShape extends BaseShape {
   imageElement?: HTMLImageElement; // Used for rendering in Konva (runtime only)
 }
 
-// [UPDATED] Union Type includes TextShape and ImageShape
-export type CanvasItem = RectangleShape | CircleShape | LineShape | EraserShape | TextShape | ImageShape;
+export interface StickyNoteShape extends BaseShape {
+  type: 'note';
+  text: string;
+  width: number;
+  height: number;
+  fontFamily: string;
+  fontSize: number;
+}
+
+export interface ConnectorShape extends BaseShape {
+  type: 'arrow';
+  points: number[]; // [x1, y1, x2, y2, ...] for orthogonal path
+  startHead: 'none' | 'arrow' | 'arrow-filled' | 'circle';
+  endHead: 'none' | 'arrow' | 'arrow-filled' | 'circle';
+  showMiddleArrow?: boolean; // Show direction arrow in middle when ends are 'none'
+}
+
+// [UPDATED] Union Type includes all shapes
+export type CanvasItem = RectangleShape | CircleShape | LineShape | EraserShape | TextShape | ImageShape | StickyNoteShape | ConnectorShape;
