@@ -42,7 +42,7 @@ export function authMiddleware(
 
     const token = parts[1];
     
-    const decoded = jwt.verify(token, config.jwtSecret) as {
+    const decoded = jwt.verify(token, config.jwtSecret!) as unknown as {
       id: number;
       email: string;
     };
@@ -89,7 +89,7 @@ export function optionalAuthMiddleware(
 
     const token = parts[1];
     
-    const decoded = jwt.verify(token, config.jwtSecret) as {
+    const decoded = jwt.verify(token, config.jwtSecret!) as unknown as {
       id: number;
       email: string;
     };

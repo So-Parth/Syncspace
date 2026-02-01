@@ -7,7 +7,7 @@ import { createServer } from 'http';
 import { Server } from 'socket.io';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import { eq, desc, and, or } from 'drizzle-orm';
+import { eq, desc, and } from 'drizzle-orm';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { config, validateConfig } from './config/env';
@@ -22,36 +22,6 @@ function startServer(): void {
   
   const app = express();
   
-  // --- RATE LIMITING (DDoS Protection) ---
-  
-  // General rate limit: 100 requests per 15 minutes per IP
-  const generalLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 100,
-    message: { error: 'Too many requests. Please try again later.' },
-    standardHeaders: true,
-    legacyHeaders: false,
-  });
-
-  // Strict rate limit for auth routes: 5 attempts per 15 minutes
-  const authLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 5,
-    message: { error: 'Too many login attempts. Please try again in 15 minutes.' },
-    standardHeaders: true,
-    legacyHeaders: false,
-    skipSuccessfulRequests: true, // Only count failed attempts
-  });
-
-  // API rate limit: 60 requests per minute
-  const apiLimiter = rateLimit({
-    windowMs: 60 * 1000, // 1 minute
-    max: 60,
-    message: { error: 'API rate limit exceeded. Please slow down.' },
-    standardHeaders: true,
-    legacyHeaders: false,
-  });
-
   // --- MIDDLEWARE ---
   
   // Dynamic CORS to verify localhost/127.0.0.1 support
@@ -75,14 +45,43 @@ function startServer(): void {
   }));
   app.use(express.json({ limit: '10mb' })); // Limit payload size
   
-  // Apply general rate limit to all routes
-  app.use(generalLimiter);
-  
-  // Apply API rate limit to /api routes
-  app.use('/api', apiLimiter);
-  
-  // Apply strict auth limiter to login/register
-  app.use('/api/auth', authLimiter);
+  // --- RATE LIMITING (Only in production) ---
+  if (config.nodeEnv === 'production') {
+    // General rate limit: 100 requests per 15 minutes per IP
+    const generalLimiter = rateLimit({
+      windowMs: 15 * 60 * 1000,
+      max: 100,
+      message: { error: 'Too many requests. Please try again later.' },
+      standardHeaders: true,
+      legacyHeaders: false,
+    });
+
+    // Strict rate limit for auth routes: 10 attempts per 15 minutes
+    const authLimiter = rateLimit({
+      windowMs: 15 * 60 * 1000,
+      max: 10,
+      message: { error: 'Too many login attempts. Please try again in 15 minutes.' },
+      standardHeaders: true,
+      legacyHeaders: false,
+      skipSuccessfulRequests: true,
+    });
+
+    // API rate limit: 60 requests per minute
+    const apiLimiter = rateLimit({
+      windowMs: 60 * 1000,
+      max: 60,
+      message: { error: 'API rate limit exceeded. Please slow down.' },
+      standardHeaders: true,
+      legacyHeaders: false,
+    });
+
+    app.use(generalLimiter);
+    app.use('/api', apiLimiter);
+    app.use('/api/auth', authLimiter);
+    console.log('[Security] Rate limiting enabled (production mode)');
+  } else {
+    console.log('[Dev] Rate limiting disabled for development');
+  }
 
   // --- API ROUTES ---
 
@@ -151,11 +150,19 @@ function startServer(): void {
       console.log('[Auth] Registration successful');
       res.json({ token, user: newUser });
     } catch (e: any) {
-      console.error('[Auth] Registration error:', e.code || e.message);
+      console.error('[Auth] Registration error:', e);
+      console.error('[Auth] Error code:', e.code);
+      console.error('[Auth] Error message:', e.message);
+      console.error('[Auth] Error stack:', e.stack);
+      
       if (e.code === '23505') { // Postgres unique constraint violation
         res.status(400).json({ error: 'An account with this email already exists' });
       } else {
-        res.status(400).json({ error: 'Registration failed. Please try again.' });
+        // In development, return actual error for debugging
+        const errorMessage = config.nodeEnv === 'development' 
+          ? `Registration failed: ${e.message}` 
+          : 'Registration failed. Please try again.';
+        res.status(400).json({ error: errorMessage });
       }
     }
   });
@@ -191,7 +198,7 @@ function startServer(): void {
       const token = jwt.sign(
         { id: user.id, email: user.email }, 
         config.jwtSecret, 
-        { expiresIn: config.jwtExpiresIn }
+        { expiresIn: config.jwtExpiresIn } as any
       );
       console.log('[Auth] Login successful');
       res.json({ token, user: { id: user.id, email: user.email, name: user.name } });

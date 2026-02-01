@@ -1,19 +1,19 @@
 import { defineConfig } from 'drizzle-kit';
 import * as dotenv from 'dotenv';
-import { resolve } from 'path';
 
-// Load .env from current working directory (server folder)
-const envPath = resolve(process.cwd(), '.env');
-console.log('Looking for .env at:', envPath);
-dotenv.config({ path: envPath });
+dotenv.config();
 
-console.log('DATABASE_URL loaded:', process.env.DATABASE_URL ? 'Yes (hidden)' : 'NO - Check your .env file!');
+const dbUrl = process.env.DATABASE_URL;
+
+if (!dbUrl) {
+  throw new Error('DATABASE_URL is required in .env file');
+}
 
 export default defineConfig({
   schema: './src/db/schema.ts',
   out: './drizzle',
   dialect: 'postgresql',
   dbCredentials: {
-    url: process.env.DATABASE_URL || '',
+    url: dbUrl,
   },
 });

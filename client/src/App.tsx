@@ -5,6 +5,8 @@ import { WhiteboardCanvas } from './components/WhiteboardCanvas';
 import { SyncSpaceLayout } from './components/SyncSpaceLayout';
 import { DashboardLayout } from './pages/Dashboard/DashboardLayout';
 import { BoardGrid } from './pages/Dashboard/BoardGrid';
+import { ProfilePage } from './pages/Dashboard/ProfilePage';
+import { SettingsPage } from './pages/Dashboard/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
 
 const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -156,8 +158,11 @@ function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
            <Route path="recent" element={<BoardGrid />} />
            <Route path="drafts" element={<div className="p-10 font-medium text-gray-500">Drafts coming soon...</div>} />
+           <Route path="shared" element={<div className="p-10 font-medium text-gray-500">Shared with me...</div>} />
            <Route path="starred" element={<div className="p-10 font-medium text-gray-500">Starred boards...</div>} />
            <Route path="trash" element={<div className="p-10 font-medium text-gray-500">Trash bin...</div>} />
+           <Route path="profile" element={<ProfilePage />} />
+           <Route path="settings" element={<SettingsPage />} />
            {/* Default redirect to recent */}
            <Route index element={<Navigate to="recent" replace />} />
         </Route>

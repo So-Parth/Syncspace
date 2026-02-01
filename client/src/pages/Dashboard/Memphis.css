@@ -1,0 +1,105 @@
+/* Memphis Design Patterns - Colorful geometric backgrounds */
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Memphis Pattern 1 - Pink triangles on yellow */
+.memphis-pattern-1 {
+  background-color: #FFD700;
+  background-image:
+    linear-gradient(45deg, #FF69B4 25%, transparent 25%),
+    linear-gradient(-45deg, #FF69B4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #FF69B4 75%),
+    linear-gradient(-45deg, transparent 75%, #FF69B4 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* Memphis Pattern 2 - Yellow dots on cyan */
+/* Memphis Pattern 2 - Kanban style: subtle cards on gradient */
+.memphis-pattern-2 {
+  background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 50%, #80DEEA 100%);
+}
+
+/* Memphis Pattern 3 - Grid on pink */
+.memphis-pattern-3 {
+  background-color: #FF69B4;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Memphis Pattern 4 - Zigzag */
+.memphis-pattern-4 {
+  background-color: #FFD700;
+  background-image:
+    linear-gradient(30deg, #FF69B4 12%, transparent 12.5%, transparent 87.5%, #FF69B4 88%),
+    linear-gradient(150deg, #FF69B4 12%, transparent 12.5%, transparent 87.5%, #FF69B4 88%),
+    linear-gradient(30deg, #FF69B4 12%, transparent 12.5%, transparent 87.5%, #FF69B4 88%),
+    linear-gradient(150deg, #FF69B4 12%, transparent 12.5%, transparent 87.5%, #FF69B4 88%),
+    linear-gradient(60deg, #00BFFF 25%, transparent 25.5%, transparent 75%, #00BFFF 75%),
+    linear-gradient(120deg, #00BFFF 25%, transparent 25.5%, transparent 75%, #00BFFF 75%);
+  background-size: 80px 140px;
+}
+
+/* Memphis Pattern 5 - Dots and grid on pink */
+.memphis-pattern-5 {
+  background-color: #FF69B4;
+  background-image:
+    radial-gradient(circle at center, #00BFFF 10%, transparent 10%),
+    linear-gradient(to right, #FFD700 1px, transparent 1px),
+    linear-gradient(to bottom, #FFD700 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Memphis Pattern 6 - Small triangles on yellow */
+.memphis-pattern-6 {
+  background-color: #FFD700;
+  background-image:
+    linear-gradient(45deg, #00BFFF 25%, transparent 25%),
+    linear-gradient(-45deg, #00BFFF 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #00BFFF 75%),
+    linear-gradient(-45deg, transparent 75%, #00BFFF 75%);
+  background-size: 15px 15px;
+  background-position: 0 0, 0 7.5px, 7.5px -7.5px, -7.5px 0px;
+}
+
+/* Memphis Pattern 7 - Pink grid on cyan */
+.memphis-pattern-7 {
+  background-color: #00BFFF;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.4) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+/* Memphis Pattern 8 - Dots and grid on pink */
+.memphis-pattern-8 {
+  background-color: #FF69B4;
+  background-image:
+    radial-gradient(circle at center, #FFD700 15%, transparent 16%),
+    linear-gradient(to right, #00BFFF 1px, transparent 1px),
+    linear-gradient(to bottom, #00BFFF 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+/* Font import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
