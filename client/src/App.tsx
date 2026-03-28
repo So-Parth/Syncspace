@@ -7,6 +7,8 @@ import { DashboardLayout } from './pages/Dashboard/DashboardLayout';
 import { BoardGrid } from './pages/Dashboard/BoardGrid';
 import { ProfilePage } from './pages/Dashboard/ProfilePage';
 import { SettingsPage } from './pages/Dashboard/SettingsPage';
+import { GoalsPage } from './pages/Dashboard/GoalsPage';
+import { GoalDetailPage } from './pages/Dashboard/GoalDetailPage';
 import { LoginPage } from './pages/LoginPage';
 
 const SERVER_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -161,6 +163,8 @@ function App() {
            <Route path="shared" element={<div className="p-10 font-medium text-gray-500">Shared with me...</div>} />
            <Route path="starred" element={<div className="p-10 font-medium text-gray-500">Starred boards...</div>} />
            <Route path="trash" element={<div className="p-10 font-medium text-gray-500">Trash bin...</div>} />
+           <Route path="goals" element={<GoalsPage />} />
+           <Route path="goals/:goalId" element={<GoalDetailPage />} />
            <Route path="profile" element={<ProfilePage />} />
            <Route path="settings" element={<SettingsPage />} />
            {/* Default redirect to recent */}

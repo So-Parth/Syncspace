@@ -56,10 +56,10 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
   onFontSizeChange,
   textAlign,
   onTextAlignChange,
-  arrowStart,
-  onArrowStartChange,
-  arrowEnd,
-  onArrowEndChange
+  arrowStart: _arrowStart,
+  onArrowStartChange: _onArrowStartChange,
+  arrowEnd: _arrowEnd,
+  onArrowEndChange: _onArrowEndChange
 }) => {
   // Local state for dragging
   const [panelPosition, setPanelPosition] = useState({ x: 20, y: 100 });

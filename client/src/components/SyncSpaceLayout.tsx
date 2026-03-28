@@ -1,5 +1,5 @@
 import React, { type ReactNode, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { 
   Menu,
   Share2,
@@ -70,7 +70,6 @@ export const SyncSpaceLayout: React.FC<LayoutProps> = ({
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [titleValue, setTitleValue] = useState(boardTitle);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
-  const navigate = useNavigate();
 
   const handleTitleSubmit = () => {
     setIsEditingTitle(false);

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { Search, Bell, Settings, Menu, Plus, Star, Clock, FileText, Users, Trash2, ChevronUp, User, LogOut } from 'lucide-react';
+import { Search, Bell, Settings, Menu, Plus, Star, Clock, FileText, Users, Trash2, ChevronUp, User, LogOut, Target } from 'lucide-react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import './Memphis.css';
 
@@ -30,6 +30,7 @@ export const DashboardLayout = () => {
 
   const navItems = [
     { to: '/dashboard/recent', icon: Clock, label: 'Recent' },
+    { to: '/dashboard/goals', icon: Target, label: 'Goals' },
     { to: '/dashboard/drafts', icon: FileText, label: 'Drafts' },
     { to: '/dashboard/shared', icon: Users, label: 'Shared with me' },
     { to: '/dashboard/starred', icon: Star, label: 'Starred' },

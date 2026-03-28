@@ -41,6 +41,10 @@ export function authMiddleware(
     }
 
     const token = parts[1];
+    if (!token) {
+      res.status(401).json({ error: 'Token missing' });
+      return;
+    }
     
     const decoded = jwt.verify(token, config.jwtSecret!) as unknown as {
       id: number;
@@ -70,7 +74,7 @@ export function authMiddleware(
  */
 export function optionalAuthMiddleware(
   req: AuthenticatedRequest, 
-  res: Response, 
+  _res: Response, 
   next: NextFunction
 ): void {
   try {
@@ -88,6 +92,10 @@ export function optionalAuthMiddleware(
     }
 
     const token = parts[1];
+    if (!token) {
+      next();
+      return;
+    }
     
     const decoded = jwt.verify(token, config.jwtSecret!) as unknown as {
       id: number;

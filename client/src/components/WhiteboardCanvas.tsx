@@ -1,11 +1,10 @@
-import React, { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef } from 'react'
+import { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef } from 'react'
 import { Stage, Layer, Line, Rect, Circle, Text, Image as KonvaImage, Transformer, Group, Arrow } from 'react-konva'
 
 import InfiniteGrid from './InfiniteGrid'
 
 import Konva from 'konva'
 import { v4 as uuidv4 } from 'uuid'
-import { Socket } from 'socket.io-client'
 
 import type {
   CanvasItem,
@@ -24,6 +23,7 @@ const INITIAL_HEIGHT = typeof window !== 'undefined' ? window.innerHeight : 800
 
 export interface WhiteboardRef {
   getData: () => CanvasItem[];
+  setData: (data: CanvasItem[]) => void;
   exportImage: () => void;
 }
 
@@ -54,12 +54,12 @@ export const WhiteboardCanvas = forwardRef<WhiteboardRef, WhiteboardProps>(({
   opacity,
   fontFamily,
   fontSize,
-  textAlign,
+  textAlign: _textAlign,
   arrowStart,
   arrowEnd,
   onSelectionChange,
   scale: externalScale,
-  onScaleChange: externalOnScaleChange
+  onScaleChange: _externalOnScaleChange
 }, ref) => {
   const stageRef = useRef<Konva.Stage>(null)
   const transformerRef = useRef<Konva.Transformer>(null)
@@ -74,6 +74,15 @@ export const WhiteboardCanvas = forwardRef<WhiteboardRef, WhiteboardProps>(({
   // Expose methods to parent
   useImperativeHandle(ref, () => ({
     getData: () => items,
+    setData: (data: CanvasItem[]) => {
+      if (Array.isArray(data)) {
+        setItems(data);
+        // Also update history so undo/redo works with loaded data
+        setHistory([data]);
+        setHistoryStep(0);
+        console.log('[Whiteboard] Loaded', data.length, 'items');
+      }
+    },
     exportImage: () => {
        const uri = stageRef.current?.toDataURL();
        if(uri) {
@@ -171,11 +180,12 @@ export const WhiteboardCanvas = forwardRef<WhiteboardRef, WhiteboardProps>(({
   }, [externalScale]);
 
   // Notify parent when scale changes internally (wheel zoom)
-  const handleScaleChange = useCallback((newScale: number) => {
-    const clampedScale = Math.max(0.1, Math.min(3, newScale));
-    setStageScale(clampedScale);
-    externalOnScaleChange?.(clampedScale);
-  }, [externalOnScaleChange]);
+  // Currently unused - keeping for future reference
+  // const handleScaleChange = useCallback((newScale: number) => {
+  //   const clampedScale = Math.max(0.1, Math.min(3, newScale));
+  //   setStageScale(clampedScale);
+  //   externalOnScaleChange?.(clampedScale);
+  // }, [externalOnScaleChange]);
 
   useEffect(() => {
     if (!containerRef.current) return
