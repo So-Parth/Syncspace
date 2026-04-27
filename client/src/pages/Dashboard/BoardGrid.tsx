@@ -1,362 +1,164 @@
-import { useEffect, useState } from 'react';
-import { MoreVertical, Plus, Star } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
-
-interface Board {
-    id: number;
-    title: string;
-    lastEdited: string;
-    thumbnail: string | null;
-}
-
-// Memphis pattern classes for variety
-const patterns = [
-  'memphis-pattern-1',
-  'memphis-pattern-2',
-  'memphis-pattern-3',
-  'memphis-pattern-4',
-  'memphis-pattern-5',
-  'memphis-pattern-6',
-  'memphis-pattern-7',
-  'memphis-pattern-8',
-];
-
-// Board thumbnail shapes SVG - Memphis style with strokes on shapes
-const BoardShapes = ({ variant }: { variant: number }) => {
-  const shapes = [
-    // Shape 1 - Diamond in circle
-    <svg key="1" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="15" y="15" width="70" height="70" fill="#00BFFF" stroke="black" strokeWidth="2" rx="4"/>
-      <circle cx="50" cy="50" r="15" fill="#FFD700" stroke="black" strokeWidth="2"/>
-      <path d="M 50 25 L 65 45 L 50 75 L 35 45 Z" fill="#FF69B4" stroke="black" strokeWidth="2"/>
-    </svg>,
-    // Shape 2 - Multi shapes
-    <svg key="2" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="20" y="20" width="60" height="60" fill="#FF69B4" stroke="black" strokeWidth="2" rx="4"/>
-      <circle cx="50" cy="45" r="12" fill="#FFD700" stroke="black" strokeWidth="2"/>
-      <polygon points="50,15 62,32 38,32" fill="#00BFFF" stroke="black" strokeWidth="2"/>
-      <rect x="30" y="65" width="40" height="12" fill="#00BFFF" stroke="black" strokeWidth="2" rx="2"/>
-    </svg>,
-    // Shape 3 - Grid squares
-    <svg key="3" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="12" y="12" width="35" height="35" fill="#FFD700" stroke="black" strokeWidth="2" rx="4"/>
-      <rect x="53" y="12" width="35" height="35" fill="#FF69B4" stroke="black" strokeWidth="2" rx="4"/>
-      <rect x="12" y="53" width="35" height="35" fill="#00BFFF" stroke="black" strokeWidth="2" rx="4"/>
-      <rect x="53" y="53" width="35" height="35" fill="#FFD700" stroke="black" strokeWidth="2" rx="4"/>
-    </svg>,
-    // Shape 4 - Project/Strategy
-    <svg key="4" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="10" y="15" width="80" height="70" fill="#FFD700" stroke="black" strokeWidth="2" rx="4"/>
-      <rect x="20" y="25" width="25" height="50" fill="#FF69B4" stroke="black" strokeWidth="2" rx="2"/>
-      <rect x="50" y="25" width="30" height="25" fill="#00BFFF" stroke="black" strokeWidth="2" rx="2"/>
-      <rect x="50" y="55" width="30" height="20" fill="white" stroke="black" strokeWidth="2" rx="2"/>
-    </svg>,
-    // Shape 5 - Brainstorming bubble
-    <svg key="5" className="w-full h-full" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="38" fill="#FFD700" stroke="black" strokeWidth="2"/>
-      <rect x="30" y="30" width="40" height="40" fill="#00BFFF" stroke="black" strokeWidth="2" rx="4"/>
-      <polygon points="50,18 65,38 50,48 35,38" fill="#FF69B4" stroke="black" strokeWidth="2"/>
-    </svg>,
-    // Shape 6 - Hexagon design
-    <svg key="6" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="10" y="10" width="80" height="80" fill="#FFD700" stroke="black" strokeWidth="2" rx="4"/>
-      <circle cx="50" cy="50" r="25" fill="#FF69B4" stroke="black" strokeWidth="2"/>
-      <polygon points="50,20 70,35 70,65 50,80 30,65 30,35" fill="#00BFFF" stroke="black" strokeWidth="2"/>
-    </svg>,
-    // Shape 7 - Kanban Task List (yellow card with task lines)
-    <svg key="7" className="w-full h-full" viewBox="0 0 100 100">
-      {/* Main card */}
-      <rect x="15" y="15" width="70" height="70" fill="#FFD700" stroke="black" strokeWidth="2" rx="4"/>
-      {/* Task lines */}
-      <rect x="22" y="25" width="56" height="10" fill="white" stroke="black" strokeWidth="1.5" rx="2"/>
-      <rect x="22" y="40" width="56" height="10" fill="white" stroke="black" strokeWidth="1.5" rx="2"/>
-      <rect x="22" y="55" width="56" height="10" fill="white" stroke="black" strokeWidth="1.5" rx="2"/>
-      <rect x="22" y="70" width="40" height="10" fill="white" stroke="black" strokeWidth="1.5" rx="2"/>
-    </svg>,
-    // Shape 8 - Flowchart
-    <svg key="8" className="w-full h-full" viewBox="0 0 100 100">
-      <rect x="15" y="35" width="20" height="20" fill="#FFD700" stroke="black" strokeWidth="2" rx="2"/>
-      <polygon points="45,35 60,35 52.5,55" fill="#00BFFF" stroke="black" strokeWidth="2"/>
-      <circle cx="78" cy="45" r="12" fill="#FF69B4" stroke="black" strokeWidth="2"/>
-      <line x1="35" y1="45" x2="42" y2="45" stroke="black" strokeWidth="2"/>
-      <line x1="63" y1="45" x2="66" y2="45" stroke="black" strokeWidth="2"/>
-    </svg>,
-  ];
-  return shapes[variant % shapes.length];
-};
-
-const BoardCard = ({ id, title, lastEdited, patternIndex }: { 
-  id: number; 
-  title: string; 
-  lastEdited: string; 
-  patternIndex: number;
-}) => {
-  const navigate = useNavigate();
-  const pattern = patterns[patternIndex % patterns.length];
-  
-  const formatDate = (date: string) => {
-    const d = new Date(date);
-    const now = new Date();
-    const diffMs = now.getTime() - d.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMs / 3600000);
-    const diffDays = Math.floor(diffMs / 86400000);
-    
-    if (diffMins < 60) return `Edited ${diffMins} mins ago`;
-    if (diffHours < 24) return `Edited ${diffHours} hours ago`;
-    if (diffDays < 7) return `Edited ${diffDays} days ago`;
-    return `Opened ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-  };
-
-  return (
-    <div 
-      onClick={() => navigate(`/board/${id}`)}
-      className="flex flex-col gap-0 group rounded-xl border border-gray-200 bg-white overflow-hidden hover:shadow-lg transition-all cursor-pointer"
-    >
-      {/* Thumbnail */}
-      <div className={`aspect-video relative border-b border-gray-200 ${pattern}`}>
-        <div className="w-full h-full flex items-center justify-center p-3">
-          <BoardShapes variant={patternIndex} />
-        </div>
-        <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-          <button 
-            onClick={(e) => { e.stopPropagation(); }}
-            className="bg-white p-1.5 rounded-lg shadow-md hover:bg-gray-50 text-gray-500 hover:text-yellow-500"
-          >
-            <Star size={14} />
-          </button>
-        </div>
-      </div>
-
-      {/* Info */}
-      <div className="p-3 flex flex-col gap-1">
-        <div className="flex items-center justify-between">
-          <h3 className="text-xs font-semibold text-gray-900 truncate w-4/5">{title}</h3>
-          <button 
-            onClick={(e) => { e.stopPropagation(); }}
-            className="text-gray-500 hover:text-gray-900"
-          >
-            <MoreVertical size={14} />
-          </button>
-        </div>
-        <p className="text-[10px] text-gray-500">{formatDate(lastEdited)}</p>
-      </div>
-    </div>
-  );
-};
-
-// Template cards
-const TemplateCard = ({ label, subtitle, pattern, shapeIndex, onClick }: { 
-  label: string; 
-  subtitle: string;
-  pattern: string; 
-  shapeIndex: number;
-  onClick?: () => void;
-}) => (
-  <div onClick={onClick} className="group cursor-pointer">
-    <div className={`aspect-[4/3] rounded-lg overflow-hidden mb-2 relative group-hover:ring-2 ring-pink-400 transition-all border-2 border-black ${pattern}`}>
-      <div className="w-full h-full flex items-center justify-center p-4">
-        <BoardShapes variant={shapeIndex} />
-      </div>
-    </div>
-    <p className="text-sm font-medium text-gray-900 truncate">{label}</p>
-    <p className="text-xs text-gray-500">{subtitle}</p>
-  </div>
-);
+import React, { useState } from 'react';
 
 export const BoardGrid = () => {
-  const [boards, setBoards] = useState<Board[]>([]);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+    const [checklist, setChecklist] = useState([
+        { id: 1, text: "Map out hover state offsets", done: true },
+        { id: 2, text: "Define button click animation (flatten)", done: true },
+        { id: 3, text: "Apply 2% noise texture to primary blocks", done: true },
+        { id: 4, text: "Integrate Material Symbols icon logic", done: false },
+        { id: 5, text: "Final audit on WCAG color contrast", done: false },
+    ]);
+    const [description, setDescription] = useState("The interaction model needs to reflect the high-contrast Neo-Brutalist style. All buttons should have a 4px offset shadow that collapses on click. Ensure we use the Primary Pink (#b42c76) for success states and the Tertiary Yellow for high-priority highlights. \n\nKey focus: Tactile response for every hover state.");
 
-  const getAuthHeaders = () => {
-    const token = localStorage.getItem('token');
-    return {
-      'Content-Type': 'application/json',
-      ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+    const completedCount = checklist.filter(c => c.done).length;
+    const totalCount = checklist.length;
+    const progressPercent = Math.round((completedCount / totalCount) * 100);
+
+    const toggleCheck = (id: number) => {
+        setChecklist(prev => prev.map(c => c.id === id ? { ...c, done: !c.done } : c));
     };
-  };
 
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (!token) {
-      navigate('/login');
-      return;
-    }
-
-    fetch('http://localhost:3000/api/boards', {
-      headers: getAuthHeaders()
-    })
-      .then(res => {
-        if (res.status === 401) {
-          navigate('/login');
-          return [];
-        }
-        return res.json();
-      })
-      .then(data => {
-        setBoards(data || []);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setLoading(false);
-      });
-  }, [navigate]);
-
-  const createBoard = async (title: string = 'Untitled Board') => {
-    try {
-      const token = localStorage.getItem('token');
-      if (!token) {
-        navigate('/login');
-        return;
-      }
-
-      const res = await fetch('http://localhost:3000/api/boards', {
-        method: 'POST',
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ title })
-      });
-      
-      if (res.status === 401) {
-        navigate('/login');
-        return;
-      }
-      
-      if (!res.ok) throw new Error('Failed to create');
-      
-      const newBoard = await res.json();
-      navigate(`/board/${newBoard.id}`);
-    } catch(e) {
-      console.error(e);
-      alert('Failed to create board.');
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-8">
-      
-      {/* SECTION: NEW BOARD / TEMPLATES */}
-      <section>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-gray-900">Start a new whiteboard</h2>
-          <button className="text-pink-500 text-sm font-medium hover:underline">
-            Explore all templates
-          </button>
-        </div>
-        
-        <div className="flex flex-col gap-4">
-          {/* Big New Board Button */}
-          <div 
-            onClick={() => createBoard('New Whiteboard')}
-            className="group cursor-pointer"
-          >
-            <div className="w-full aspect-[21/6] bg-yellow-200 border-2 border-dashed border-yellow-500 group-hover:border-yellow-600 group-hover:bg-yellow-300 rounded-xl flex items-center justify-center transition-all mb-2 p-8">
-              <div className="flex items-center gap-6">
-                <Plus size={56} className="text-yellow-600" />
-                <div className="flex flex-col">
-                  <p className="text-xl font-bold text-gray-900">New Blank Board</p>
-                  <p className="text-sm text-gray-600">Start from a clean slate and create your vision</p>
+    return (
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8">
+            <div className="flex-1 space-y-8">
+                {/* Breadcrumbs & Status */}
+                <div className="flex items-center gap-4">
+                    <span className="bg-[#f8ce2a] text-[#574600] px-3 py-1 border-2 border-black rounded-full text-xs font-bold uppercase tracking-widest shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">In Progress</span>
+                    <div className="h-[2px] w-8 bg-black"></div>
+                    <span className="font-headline font-bold text-slate-500 uppercase text-xs tracking-tighter">Project Alpha / Design System</span>
                 </div>
-              </div>
+
+                {/* Task Header */}
+                <div className="space-y-4">
+                    <h1 className="font-headline text-5xl lg:text-7xl font-black tracking-tighter leading-none text-[#3b391c]">
+                        Finalize <span className="text-[#b42c76] italic">Pop-Art</span> Interaction States
+                    </h1>
+                </div>
+
+                {/* Description Area */}
+                <div className="bg-[#3b391c] text-white p-8 rounded-xl border-2 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] grainy relative">
+                    <h3 className="font-headline text-lg mb-4 text-[#f8ce2a]">Description</h3>
+                    <textarea 
+                        className="w-full bg-transparent border-none focus:ring-0 text-lg leading-relaxed font-body placeholder-slate-400 min-h-[200px]" 
+                        placeholder="Add a detailed description here..."
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <div className="absolute top-4 right-4 text-slate-500 opacity-50 select-none">
+                        <span className="material-symbols-outlined">edit</span>
+                    </div>
+                </div>
+
+                {/* Subtasks List */}
+                <div className="space-y-6">
+                    <div className="flex justify-between items-end">
+                        <div>
+                            <h3 className="font-headline text-2xl font-black uppercase tracking-tight">Checklist</h3>
+                            <p className="text-sm font-label text-slate-500">{completedCount} of {totalCount} subtasks completed</p>
+                        </div>
+                        <div className="text-right">
+                            <span className="font-headline font-black text-3xl text-[#b42c76]">{progressPercent}%</span>
+                        </div>
+                    </div>
+
+                    {/* Progress Bar */}
+                    <div className="w-full h-6 bg-[#f6f0bc] border-2 border-black rounded-full overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                        <div className="h-full bg-[#b42c76] border-r-2 border-black transition-all" style={{ width: `${progressPercent}%` }}></div>
+                    </div>
+
+                    <div className="grid gap-3">
+                        {checklist.map(item => (
+                            <div 
+                                key={item.id} 
+                                onClick={() => toggleCheck(item.id)}
+                                className="flex items-center gap-4 bg-white p-4 border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer select-none"
+                            >
+                                <div className={`w-6 h-6 border-2 border-black rounded flex items-center justify-center transition-colors ${item.done ? 'bg-[#b42c76]' : 'bg-white'}`}>
+                                    {item.done && <span className="material-symbols-outlined text-white text-sm" style={{fontVariationSettings: "'FILL' 1"}}>check</span>}
+                                </div>
+                                <span className={`font-label font-bold flex-1 transition-all ${item.done ? 'line-through text-slate-400' : 'text-black'}`}>
+                                    {item.text}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </div>
-          </div>
 
-          {/* Template Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <TemplateCard 
-              label="Brainstorming" 
-              subtitle="Generate Ideas" 
-              pattern="memphis-pattern-1" 
-              shapeIndex={5}
-              onClick={() => createBoard('Brainstorming Session')}
-            />
-            <TemplateCard 
-              label="Kanban Board" 
-              subtitle="Track Projects" 
-              pattern="memphis-pattern-2" 
-              shapeIndex={6}
-              onClick={() => createBoard('Kanban Board')}
-            />
-            <TemplateCard 
-              label="Flowchart" 
-              subtitle="Visualize Processes" 
-              pattern="memphis-pattern-3" 
-              shapeIndex={7}
-              onClick={() => createBoard('Flowchart')}
-            />
-            <TemplateCard 
-              label="Project Plan" 
-              subtitle="Strategize Workflows" 
-              pattern="memphis-pattern-4" 
-              shapeIndex={3}
-              onClick={() => createBoard('Project Plan')}
-            />
-          </div>
+            {/* Right Sidebar Metadata */}
+            <aside className="w-full lg:w-80 space-y-6">
+                <div className="bg-[#f6f0bc] border-2 border-black p-6 rounded-xl shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] space-y-8">
+                    {/* Assignee */}
+                    <div className="space-y-3">
+                        <label className="font-headline text-xs font-black uppercase tracking-widest text-[#696545]">Assignee</label>
+                        <div className="flex items-center gap-3 bg-[#3b391c] p-2 pr-4 rounded-full border-2 border-black">
+                            <img alt="Alex Rivera" className="w-8 h-8 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvweMl-lTZygLAMWyRj2dlG0bZt8uUwmOoXeNwlUtsMZpcsSAZHEJQQ6CrBGxbPgCL7nrJdBQ6e99sdcp4ixJdiBMVGVO2sooNFMibf-S4_YRmN-t_CrLhV4ombc0jwqg-wf92SGLc7cTQNrhOE3L-p0E4qInanJc0T7x7ujqDtDYIhGaZDw6mdqofhV-oOMqtPClEFP64x7739oftmC9yoQ3ow9ZvGWIUv6gyrxjqrbJOmm-zf646po1l8tOT-UAbxtE5kDtgP0u-" />
+                            <span className="text-white font-label font-bold text-sm">Alex Rivera</span>
+                        </div>
+                    </div>
+
+                    {/* Due Date */}
+                    <div className="space-y-3">
+                        <label className="font-headline text-xs font-black uppercase tracking-widest text-[#696545]">Due Date</label>
+                        <div className="bg-[#3b391c] text-white p-3 rounded-xl border-2 border-black flex items-center gap-3">
+                            <span className="material-symbols-outlined text-[#94dbff]">calendar_today</span>
+                            <span className="font-label font-bold">Oct 24, 2023</span>
+                        </div>
+                    </div>
+
+                    {/* Priority */}
+                    <div className="space-y-3">
+                        <label className="font-headline text-xs font-black uppercase tracking-widest text-[#696545]">Priority</label>
+                        <div className="flex flex-wrap gap-2">
+                            <span className="bg-[#f74b6d] text-[#510017] border-2 border-black px-4 py-1 rounded-full text-xs font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">High</span>
+                            <span className="bg-slate-200 text-slate-400 border-2 border-black/10 px-4 py-1 rounded-full text-xs font-black uppercase">Medium</span>
+                            <span className="bg-slate-200 text-slate-400 border-2 border-black/10 px-4 py-1 rounded-full text-xs font-black uppercase">Low</span>
+                        </div>
+                    </div>
+
+                    {/* Labels */}
+                    <div className="space-y-3">
+                        <label className="font-headline text-xs font-black uppercase tracking-widest text-[#696545]">Labels</label>
+                        <div className="flex flex-wrap gap-2">
+                            <span className="bg-[#94dbff] text-[#004d67] border-2 border-black px-3 py-1 rounded-lg text-xs font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Interface</span>
+                            <span className="bg-[#ff6cb4] text-[#4a002c] border-2 border-black px-3 py-1 rounded-lg text-xs font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">Design-System</span>
+                            <span className="bg-white border-2 border-black px-3 py-1 rounded-lg text-xs font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center gap-1 cursor-pointer hover:bg-gray-50">
+                                <span className="material-symbols-outlined text-[14px]">add</span>
+                                Add Label
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="pt-4 space-y-3">
+                        <button className="w-full bg-[#006d8f] text-white py-4 rounded-xl border-2 border-black font-headline font-black uppercase tracking-tighter shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] transition-all flex items-center justify-center gap-2">
+                            <span className="material-symbols-outlined">send</span>
+                            Update Task
+                        </button>
+                        <button className="w-full bg-white text-black py-4 rounded-xl border-2 border-black font-headline font-black uppercase tracking-tighter shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] transition-all">
+                            Archive Task
+                        </button>
+                    </div>
+                </div>
+
+                {/* Meta Info Card */}
+                <div className="bg-[#3b391c] text-white p-6 rounded-xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(180,44,118,1)] grainy">
+                    <div className="flex items-center gap-2 text-[#ff6cb4] mb-4">
+                        <span className="material-symbols-outlined">info</span>
+                        <span className="font-headline font-bold uppercase text-xs tracking-widest">Task Activity</span>
+                    </div>
+                    <ul className="space-y-4">
+                        <li className="flex gap-3 text-xs">
+                            <div className="w-1.5 h-1.5 bg-[#ff6cb4] rounded-full mt-1 shrink-0"></div>
+                            <p><span className="font-bold text-[#ff6cb4]">Alex Rivera</span> changed status to "In Progress" <br/><span className="text-slate-500">2 hours ago</span></p>
+                        </li>
+                        <li className="flex gap-3 text-xs">
+                            <div className="w-1.5 h-1.5 bg-slate-500 rounded-full mt-1 shrink-0"></div>
+                            <p><span className="font-bold text-white">System</span> created task <br/><span className="text-slate-500">Oct 20, 2023</span></p>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
         </div>
-      </section>
-
-      <hr className="border-gray-300" />
-
-      {/* SECTION: RECENT */}
-      <section>
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-gray-900">Recent documents</h2>
-          <div className="flex items-center gap-2">
-            <button className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-900 px-2 py-1 rounded">
-              Last opened
-              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </button>
-            <div className="h-4 w-px bg-gray-300"></div>
-            <button className="p-1 text-gray-600 hover:text-gray-900 rounded hover:bg-gray-200">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M5 3a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V5a2 2 0 00-2-2H5zm0 2h4v4H5V5zm6 0h4v4h-4V5zM5 11h4v4H5v-4zm6 0h4v4h-4v-4z" />
-              </svg>
-            </button>
-            <button className="p-1 text-gray-600 hover:text-gray-900 rounded hover:bg-gray-200">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3">
-          {loading ? (
-            // Skeletons
-            [1,2,3,4,5].map(i => (
-              <div key={i} className="aspect-video border-2 border-gray-300 rounded-xl bg-yellow-100 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full border-2 border-gray-300 border-t-pink-500 animate-spin" />
-              </div>
-            ))
-          ) : boards.length > 0 ? (
-            boards.map((board, idx) => (
-              <BoardCard 
-                key={board.id} 
-                id={board.id}
-                title={board.title} 
-                lastEdited={board.lastEdited} 
-                patternIndex={idx}
-              />
-            ))
-          ) : (
-            <div className="col-span-full py-20 text-center text-gray-500">
-              <p className="text-lg font-medium">No boards found</p>
-              <p className="text-sm">Create one to get started!</p>
-            </div>
-          )}
-        </div>
-
-        {boards.length > 0 && (
-          <div className="mt-8 flex justify-center">
-            <button className="text-pink-500 text-sm font-bold py-2 px-4 rounded-lg hover:bg-pink-50 transition-colors">
-              Load more documents
-            </button>
-          </div>
-        )}
-      </section>
-    </div>
-  );
+    );
 };

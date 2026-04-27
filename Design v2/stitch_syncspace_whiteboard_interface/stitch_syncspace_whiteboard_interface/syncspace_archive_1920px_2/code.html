@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncSpace Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "on-secondary": "#ffffff",
+              "tertiary": "#796200",
+              "on-tertiary": "#ffffff",
+              "on-background": "#3b391c",
+              "primary-dim": "#a41e69",
+              "secondary": "#006d8f",
+              "surface-dim": "#ebe4ac",
+              "primary-fixed": "#ff6cb4",
+              "on-primary-container": "#4a002c",
+              "surface-bright": "#fffbff",
+              "error": "#c12048",
+              "tertiary-dim": "#6b5600",
+              "on-surface-variant": "#696545",
+              "background": "#fffbff",
+              "on-primary-fixed-variant": "#5b0037",
+              "on-primary-fixed": "#000000",
+              "secondary-fixed": "#94dbff",
+              "primary-fixed-dim": "#f05ea6",
+              "on-secondary-container": "#004d67",
+              "secondary-fixed-dim": "#66d0ff",
+              "on-tertiary-container": "#574600",
+              "on-primary": "#ffffff",
+              "error-container": "#f74b6d",
+              "inverse-on-surface": "#a29e79",
+              "secondary-container": "#94dbff",
+              "on-tertiary-fixed-variant": "#624f00",
+              "primary-container": "#ff6cb4",
+              "primary": "#b42c76",
+              "surface-container-highest": "#f0eab4",
+              "secondary-dim": "#00607e",
+              "outline": "#86825f",
+              "on-surface": "#3b391c",
+              "tertiary-fixed": "#f8ce2a",
+              "on-error": "#ffffff",
+              "surface-variant": "#f0eab4",
+              "error-dim": "#a70138",
+              "on-secondary-fixed-variant": "#005773",
+              "on-error-container": "#510017",
+              "surface-container-low": "#fffae1",
+              "on-secondary-fixed": "#00394d",
+              "tertiary-fixed-dim": "#e9c016",
+              "surface-tint": "#b42c76",
+              "on-tertiary-fixed": "#403300",
+              "inverse-surface": "#100f00",
+              "surface-container": "#fbf5c5",
+              "surface-container-high": "#f6f0bc",
+              "surface": "#fffbff",
+              "tertiary-container": "#f8ce2a",
+              "outline-variant": "#bfba94",
+              "inverse-primary": "#fd68b1"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .grainy-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+        }
+        .memphis-pattern {
+            background-color: #f0eab4;
+            background-image: radial-gradient(#bfba94 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen flex">
+<div class="grainy-bg fixed inset-0 z-[100]"></div>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col z-40 h-screen w-64 border-r-2 border-black bg-[#fffae1] dark:bg-slate-950">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-10">
+<div class="w-10 h-10 bg-primary border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">sync_alt</span>
+</div>
+<div>
+<h1 class="font-['Epilogue'] font-black text-[#b42c76] text-xl leading-none">SyncSpace</h1>
+<p class="font-['Inter'] font-semibold uppercase tracking-wider text-[10px] text-on-surface-variant opacity-70">Creative Workspace</p>
+</div>
+</div>
+<nav class="space-y-2">
+<!-- Dashboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-black dark:text-gray-300 hover:bg-[#94dbff] hover:text-black mx-2 my-1 rounded-lg transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<!-- Projects -->
+<a class="flex items-center gap-3 px-4 py-3 text-black dark:text-gray-300 hover:bg-[#94dbff] hover:text-black mx-2 my-1 rounded-lg transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span>Projects</span>
+</a>
+<!-- Whiteboard -->
+<a class="flex items-center gap-3 px-4 py-3 text-black dark:text-gray-300 hover:bg-[#94dbff] hover:text-black mx-2 my-1 rounded-lg transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="draw">draw</span>
+<span>Whiteboard</span>
+</a>
+<!-- Archive - ACTIVE STATE -->
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ff6cb4] text-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mx-2 my-1 rounded-lg font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="archive" style="font-variation-settings: 'FILL' 1;">archive</span>
+<span>Archive</span>
+</a>
+<!-- Team -->
+<a class="flex items-center gap-3 px-4 py-3 text-black dark:text-gray-300 hover:bg-[#94dbff] hover:text-black mx-2 my-1 rounded-lg transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Team</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 space-y-4">
+<button class="w-full bg-tertiary-container text-on-tertiary-container border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] py-3 px-4 rounded-xl font-bold hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[0px] active:translate-y-[0px] active:shadow-none transition-all">
+                Upgrade Plan
+            </button>
+<div class="pt-4 border-t-2 border-black/10">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface opacity-70 hover:opacity-100 transition-opacity font-['Inter'] font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-error hover:opacity-100 transition-opacity font-['Inter'] font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-1 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 py-6 sticky top-0 z-50 bg-[#fffbff] dark:bg-slate-900 border-b-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="absolute inset-y-0 left-4 flex items-center text-on-surface/50">
+<span class="material-symbols-outlined">search</span>
+</span>
+<input class="pl-12 pr-4 py-2 bg-surface-container-low border-2 border-black rounded-xl focus:ring-2 focus:ring-secondary outline-none w-64 transition-all" placeholder="Search archive..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-['Inter'] font-bold text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity" href="#">Dashboard</a>
+<a class="font-['Inter'] font-bold text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity" href="#">Projects</a>
+<a class="font-['Inter'] font-bold text-on-surface-variant opacity-80 hover:opacity-100 transition-opacity" href="#">Whiteboard</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high rounded-full transition-colors">settings</button>
+<div class="h-10 w-10 border-2 border-black rounded-full overflow-hidden shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional headshot of a creative director in a bright studio, smiling with a neutral modern background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO0LjB1WpqGStwBE24f-Qswqz5y2nVaFMbCql4y1mGBlmiXAvyxDD9BIHyakz6JVJZ5Aq_4mhQySpJTRb6aBNHHPFOk-jIdI54JCXBB8uvgHt2mkuEXQ11tIK8Ph7520LE9iWuO_SDItsmLoM__C4Kd5QSfFMyiKhaXBx3CmyXbDVKYbmNE-vA7Tj4vQRl81B8WLIVsZV7qwwpGgvXP2sJ1y5U4C24iCTAeBD1if3gIDLC-UIT7p2keqIVwdUuMq-_rjc-3VQppwXL"/>
+</div>
+</div>
+</header>
+<!-- Archive Content -->
+<div class="p-12 max-w-[1600px] mx-auto">
+<div class="mb-12">
+<h2 class="font-headline text-5xl font-black text-on-background mb-4 tracking-tight uppercase italic">Project Archive</h2>
+<p class="text-xl text-on-surface-variant max-w-2xl font-medium leading-relaxed">
+                    Review and restore your past explorations. Items in the archive are preserved with all history until permanently deleted.
+                </p>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 mb-10">
+<button class="px-6 py-2 bg-primary text-white border-2 border-black rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[-2px] transition-all">All Items (12)</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container border-2 border-black rounded-full font-bold hover:bg-secondary transition-colors">Boards</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container border-2 border-black rounded-full font-bold hover:bg-secondary transition-colors">Docs</button>
+<button class="px-6 py-2 bg-secondary-container text-on-secondary-container border-2 border-black rounded-full font-bold hover:bg-secondary transition-colors">Assets</button>
+</div>
+<!-- Archive Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<!-- Archive Card 1 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 memphis-pattern border-b-2 border-black relative">
+<div class="absolute inset-0 bg-primary/10 group-hover:bg-transparent transition-colors"></div>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Project</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Neo-Brutalism UI Kit</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on Oct 12, 2023. Contains 24 visual tokens and 15 components.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Archive Card 2 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 bg-secondary-container border-b-2 border-black relative overflow-hidden">
+<div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 15px 15px;"></div>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Whiteboard</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Q3 Roadmap Brainstorm</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on Sep 04, 2023. User journey maps and feature prioritization matrix.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Archive Card 3 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 bg-tertiary-container border-b-2 border-black relative">
+<div class="absolute inset-0 bg-white/30" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 0 70%);"></div>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Doc</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Style Guidelines v1.2</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on Aug 21, 2023. Legacy brand document replaced by the new 2024 system.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Archive Card 4 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 bg-primary-container border-b-2 border-black relative overflow-hidden">
+<div class="absolute -bottom-4 -left-4 w-24 h-24 border-4 border-black rounded-full opacity-20"></div>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Project</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Client Presentation: Nexus</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on Jul 15, 2023. Final pitch deck for the Nexus interactive installation.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Archive Card 5 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 memphis-pattern border-b-2 border-black relative">
+<div class="absolute inset-0 bg-secondary/10"></div>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Board</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Mobile App Wireframes</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on Jun 28, 2023. Initial lo-fi wireframes for the SyncSpace mobile prototype.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Archive Card 6 -->
+<div class="group bg-white border-2 border-black rounded-xl overflow-hidden shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all flex flex-col h-full">
+<div class="h-40 bg-surface-container-high border-b-2 border-black relative flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-5xl opacity-30">image</span>
+<div class="absolute top-3 right-3 bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase rounded">Assets</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="mb-4">
+<h3 class="font-headline text-xl font-extrabold mb-1">Summer Icon Pack</h3>
+<p class="text-sm text-on-surface-variant line-clamp-2">Archived on May 12, 2023. Custom hand-drawn icon set for the seasonal campaign.</p>
+</div>
+<div class="mt-auto pt-6 flex items-center justify-between gap-2">
+<button class="flex-1 bg-secondary-fixed text-on-secondary-fixed border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-secondary-fixed-dim transition-colors">
+<span class="material-symbols-outlined text-sm">unarchive</span> Restore
+                            </button>
+<button class="flex-1 bg-error-container text-on-error-container border-2 border-black py-2 rounded-lg font-bold text-xs flex items-center justify-center gap-2 hover:bg-error transition-colors">
+<span class="material-symbols-outlined text-sm">delete_forever</span> Delete
+                            </button>
+</div>
+</div>
+</div>
+<!-- Empty State/New Placeholder -->
+<div class="border-4 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center p-8 text-center opacity-40 hover:opacity-100 hover:border-black transition-all cursor-pointer">
+<span class="material-symbols-outlined text-6xl mb-4">archive</span>
+<p class="font-headline font-black text-lg">No more items</p>
+<p class="text-xs max-w-[150px] mx-auto mt-2">Items you archive will appear here in this vault.</p>
+</div>
+</div>
+</div>
+<!-- Pagination/Footer Area -->
+<footer class="mt-20 px-12 py-12 bg-surface-container border-t-2 border-black flex items-center justify-between">
+<div class="text-on-surface-variant font-bold">Showing 1-6 of 12 archived items</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 flex items-center justify-center border-2 border-black rounded-lg bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 flex items-center justify-center border-2 border-black rounded-lg bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[0px] active:translate-y-[0px] active:shadow-none transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</footer>
+</main>
+<!-- Contextual FAB (Restoring multiple) -->
+<div class="fixed bottom-8 right-8 z-[60] flex flex-col gap-4">
+<button class="h-16 w-16 bg-tertiary text-white border-2 border-black rounded-full shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] active:translate-x-[0px] active:translate-y-[0px] active:shadow-none transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+</button>
+</div>
+</body></html>

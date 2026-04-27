@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncSpace - Board Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#66d0ff",
+              "on-secondary-fixed-variant": "#005773",
+              "tertiary-fixed-dim": "#e9c016",
+              "surface-dim": "#ebe4ac",
+              "primary-fixed-dim": "#f05ea6",
+              "on-tertiary-container": "#574600",
+              "on-tertiary-fixed-variant": "#624f00",
+              "on-tertiary-fixed": "#403300",
+              "on-surface-variant": "#696545",
+              "surface-container-highest": "#f0eab4",
+              "primary-fixed": "#ff6cb4",
+              "on-primary": "#ffffff",
+              "error-dim": "#a70138",
+              "on-secondary-container": "#004d67",
+              "on-secondary": "#ffffff",
+              "primary": "#b42c76",
+              "error-container": "#f74b6d",
+              "secondary-container": "#94dbff",
+              "tertiary-container": "#f8ce2a",
+              "surface-variant": "#f0eab4",
+              "inverse-on-surface": "#a29e79",
+              "primary-container": "#ff6cb4",
+              "secondary-dim": "#00607e",
+              "primary-dim": "#a41e69",
+              "inverse-primary": "#fd68b1",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#5b0037",
+              "tertiary-dim": "#6b5600",
+              "secondary-fixed": "#94dbff",
+              "surface-container-high": "#f6f0bc",
+              "surface": "#fffbff",
+              "outline": "#86825f",
+              "surface-container": "#fbf5c5",
+              "background": "#fffbff",
+              "inverse-surface": "#100f00",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffffff",
+              "outline-variant": "#bfba94",
+              "on-error-container": "#510017",
+              "on-primary-container": "#4a002c",
+              "secondary": "#006d8f",
+              "surface-container-low": "#fffae1",
+              "tertiary-fixed": "#f8ce2a",
+              "on-background": "#3b391c",
+              "error": "#c12048",
+              "tertiary": "#796200",
+              "on-surface": "#3b391c",
+              "surface-tint": "#b42c76",
+              "on-secondary-fixed": "#00394d",
+              "surface-bright": "#fffbff"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-lg {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-active:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+        body {
+            background-color: #fffbff;
+            background-image: radial-gradient(#bfba94 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+        /* Layout constraint for 1920px 16:9 feel while allowing vertical scrolling */
+        .page-container {
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface antialiased page-container">
+<!-- SideNavBar -->
+<aside class="fixed left-auto top-0 h-full flex flex-col p-6 z-40 bg-[#fffae1] border-r-2 border-black w-80">
+<div class="mb-12">
+<h1 class="text-3xl font-extrabold text-black italic">SyncSpace</h1>
+<p class="font-['Inter'] font-semibold uppercase tracking-wider text-xs text-slate-500">Creative Workspace</p>
+</div>
+<nav class="flex-1 space-y-3">
+<a class="flex items-center text-black px-6 py-4 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined mr-4 scale-110" data-icon="dashboard">dashboard</span>
+            Dashboard
+        </a>
+<a class="flex items-center text-black px-6 py-4 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined mr-4 scale-110" data-icon="tactic">tactic</span>
+            Projects
+        </a>
+<a class="flex items-center bg-[#ff6cb4] text-white rounded-full px-6 py-4 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined mr-4 scale-110" data-icon="settings">settings</span>
+            Board Settings
+        </a>
+<a class="flex items-center text-black px-6 py-4 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined mr-4 scale-110" data-icon="group">group</span>
+            Team
+        </a>
+<a class="flex items-center text-black px-6 py-4 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-sm" href="#">
+<span class="material-symbols-outlined mr-4 scale-110" data-icon="bar_chart">bar_chart</span>
+            Reports
+        </a>
+</nav>
+<div class="mt-auto pt-8 border-t-2 border-black/10 space-y-3">
+<button class="w-full bg-[#b42c76] text-white font-bold py-4 rounded-2xl border-2 border-black neo-shadow neo-shadow-hover neo-shadow-active mb-8 text-lg">
+            Invite Member
+        </button>
+<a class="flex items-center text-black px-6 py-3 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="archive">archive</span>
+            Archive
+        </a>
+<a class="flex items-center text-black px-6 py-3 hover:bg-[#ff6cb4]/10 rounded-full transition-colors font-['Inter'] font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-4" data-icon="logout">logout</span>
+            Logout
+        </a>
+</div>
+</aside>
+<main class="ml-80 p-12 min-h-screen">
+<!-- Header -->
+<header class="mb-16 flex justify-between items-end">
+<div>
+<h2 class="text-8xl font-headline font-black tracking-tighter text-primary uppercase leading-none">Board Settings</h2>
+<p class="text-2xl font-bold mt-4 text-on-surface-variant">Configure Project: <span class="text-secondary">Neon-Symphony-2024</span></p>
+</div>
+<div class="flex gap-6">
+<button class="px-8 py-4 bg-white border-2 border-black font-bold rounded-2xl text-lg neo-shadow neo-shadow-hover neo-shadow-active">Discard Changes</button>
+<button class="px-8 py-4 bg-primary text-on-primary border-2 border-black font-bold rounded-2xl text-lg neo-shadow neo-shadow-hover neo-shadow-active">Save Configuration</button>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-12">
+<!-- Left Column: Bento Grid for Settings -->
+<div class="col-span-12 lg:col-span-8 space-y-12">
+<!-- Access Protocols Section -->
+<section class="bg-surface-container-low border-2 border-black p-10 rounded-3xl neo-shadow">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-primary scale-150" data-icon="security">security</span>
+<h3 class="text-3xl font-headline font-extrabold uppercase tracking-tight">Access Protocols</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<label class="relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="access" type="radio"/>
+<div class="p-8 border-2 border-black rounded-2xl bg-white peer-checked:bg-primary-container peer-checked:neo-shadow-lg transition-all group-hover:translate-y-[-4px]">
+<span class="material-symbols-outlined mb-4 scale-125" data-icon="lock">lock</span>
+<p class="font-bold text-xl">Private</p>
+<p class="text-sm mt-2 opacity-80">Only invited members can view and edit.</p>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="access" type="radio"/>
+<div class="p-8 border-2 border-black rounded-2xl bg-white peer-checked:bg-secondary-container peer-checked:neo-shadow-lg transition-all group-hover:translate-y-[-4px]">
+<span class="material-symbols-outlined mb-4 scale-125" data-icon="groups">groups</span>
+<p class="font-bold text-xl">Team</p>
+<p class="text-sm mt-2 opacity-80">Anyone in SyncSpace Org can collaborate.</p>
+</div>
+</label>
+<label class="relative cursor-pointer group">
+<input class="peer sr-only" name="access" type="radio"/>
+<div class="p-8 border-2 border-black rounded-2xl bg-white peer-checked:bg-tertiary-container peer-checked:neo-shadow-lg transition-all group-hover:translate-y-[-4px]">
+<span class="material-symbols-outlined mb-4 scale-125" data-icon="public">public</span>
+<p class="font-bold text-xl">Public</p>
+<p class="text-sm mt-2 opacity-80">Readable by anyone with the link.</p>
+</div>
+</label>
+</div>
+<div class="mt-10 space-y-6">
+<div class="flex items-center justify-between p-6 bg-white border-2 border-black rounded-2xl">
+<div>
+<p class="font-bold text-lg">Strict Encryption Mode</p>
+<p class="text-base opacity-70">Mandatory 2FA for all board collaborators</p>
+</div>
+<button class="w-16 h-10 bg-black rounded-full p-1 relative transition-colors">
+<div class="w-8 h-8 bg-primary rounded-full border-2 border-black absolute right-1"></div>
+</button>
+</div>
+</div>
+</section>
+<!-- Column Management Section -->
+<section class="bg-surface-container-high border-2 border-black p-10 rounded-3xl neo-shadow">
+<div class="flex justify-between items-center mb-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary scale-150" data-icon="view_column">view_column</span>
+<h3 class="text-3xl font-headline font-extrabold uppercase tracking-tight">Column Management</h3>
+</div>
+<button class="p-3 border-2 border-black rounded-xl bg-tertiary-container hover:bg-tertiary transition-colors neo-shadow-hover">
+<span class="material-symbols-outlined scale-110" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-6 p-6 bg-white border-2 border-black rounded-2xl cursor-move hover:shadow-[6px_6px_0px_0px_rgba(0,109,143,1)] transition-all">
+<span class="material-symbols-outlined text-slate-400 scale-110" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-error"></div>
+<p class="font-bold text-xl flex-1">BACKLOG</p>
+<span class="text-sm font-bold px-4 py-2 bg-surface-variant rounded-lg border border-black">12 TASKS</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-error scale-110 transition-colors" data-icon="delete">delete</button>
+</div>
+<div class="flex items-center gap-6 p-6 bg-white border-2 border-black rounded-2xl cursor-move hover:shadow-[6px_6px_0px_0px_rgba(0,109,143,1)] transition-all">
+<span class="material-symbols-outlined text-slate-400 scale-110" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-tertiary"></div>
+<p class="font-bold text-xl flex-1">IN PROGRESS</p>
+<span class="text-sm font-bold px-4 py-2 bg-surface-variant rounded-lg border border-black">4 TASKS</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-error scale-110 transition-colors" data-icon="delete">delete</button>
+</div>
+<div class="flex items-center gap-6 p-6 bg-white border-2 border-black rounded-2xl cursor-move hover:shadow-[6px_6px_0px_0px_rgba(0,109,143,1)] transition-all">
+<span class="material-symbols-outlined text-slate-400 scale-110" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-secondary"></div>
+<p class="font-bold text-xl flex-1">REVIEW</p>
+<span class="text-sm font-bold px-4 py-2 bg-surface-variant rounded-lg border border-black">2 TASKS</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-error scale-110 transition-colors" data-icon="delete">delete</button>
+</div>
+<div class="flex items-center gap-6 p-6 bg-white border-2 border-black rounded-2xl cursor-move hover:shadow-[6px_6px_0px_0px_rgba(0,109,143,1)] transition-all">
+<span class="material-symbols-outlined text-slate-400 scale-110" data-icon="drag_indicator">drag_indicator</span>
+<div class="w-6 h-6 rounded-full bg-[#00ff00]"></div>
+<p class="font-bold text-xl flex-1">DONE</p>
+<span class="text-sm font-bold px-4 py-2 bg-surface-variant rounded-lg border border-black">48 TASKS</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-error scale-110 transition-colors" data-icon="delete">delete</button>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar Settings -->
+<div class="col-span-12 lg:col-span-4 space-y-12">
+<!-- Team Members Card -->
+<section class="bg-surface border-2 border-black p-8 rounded-3xl neo-shadow">
+<h3 class="text-2xl font-headline font-extrabold uppercase tracking-tight mb-8">Team Members</h3>
+<div class="space-y-6 mb-8">
+<div class="flex items-center gap-4">
+<img alt="Sarah Jenkins" class="w-14 h-14 rounded-full border-2 border-black object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw992dSUch5ZTXE2p8ugRpAOFOcc4LTyc2oP7s1G8q_9OsOprIeQ6QpsFndkxwtTs5Y9ujj9A3c4OSwenvMI2QM1MaXO472CVm-KjgtKQCjAzMJSc0ossVihuvKD38yQFcQ7cHGre79G-P_9D-JeRDJm6pldm7obe2qS66-2AKRe_AjM4K2ko5-H3njNUlTeNB9PP__-mvHO8N27uC-mRoNn9XSiBiVOKTddz_kUo09HI42ghQHl9Bb4PuEsWfeHu_9gijSlocl5ct"/>
+<div class="flex-1">
+<p class="font-bold text-lg">Sarah Jenkins</p>
+<p class="text-xs uppercase font-black text-primary tracking-widest">Admin</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 hover:text-black cursor-pointer transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center gap-4">
+<img alt="Marcus Voe" class="w-14 h-14 rounded-full border-2 border-black object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBo38WLKdVWDVe2QjZkML4imySgYaCURvvicIw3XuifnykKbE86eoiSdabTYQBCCAz30b_keBj1FyEupmhETsR4Mf9kL5we90kykpRtwVbWH_bp-1Y5ZqBCkd6iqTmX76QLe3teyV6qbYC0rMlIy5ukDQ2rdmHGmsUWyOpMy932lkXh6UZb2p7r4PoLonqhz0F-lFkS0kfX8LNcJMe31pCT17bGVJ9yafxRbdQ41Wj6Ia3tDqMaVB-wOStOPDtygn4na41V6wirROaG"/>
+<div class="flex-1">
+<p class="font-bold text-lg">Marcus Voe</p>
+<p class="text-xs uppercase font-black text-secondary tracking-widest">Editor</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 hover:text-black cursor-pointer transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+<div class="flex items-center gap-4">
+<img alt="Elena Rodriguez" class="w-14 h-14 rounded-full border-2 border-black object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACqXm52VuwxJN3UCiYvP1ABp6HS-ONH28ZZVoSmy_XjGmoVGfo-xwx3RtVDffq8iOgQtcPeblVvh2GP0H2oMq4kaPEnVusEYqMYUBVgNM84TCT7EyuGFyjbQICn0puxWGdu8_WTYJXqkOgIlxIgFBfIZsIMz9C0RR6_0y610GUEjeh-whGSfHC5pDd-uE8lP-ucAxK61mK5CHi8KK-1tMSoKWQI0tvIT0iX9WfMuFgVSxWc3OKimI4-iylzp9-RZuKonvfHSLYYIeL"/>
+<div class="flex-1">
+<p class="font-bold text-lg">Elena Rodriguez</p>
+<p class="text-xs uppercase font-black text-secondary tracking-widest">Editor</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 hover:text-black cursor-pointer transition-colors" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<div class="space-y-4 pt-8 border-t-2 border-black/10">
+<label class="block">
+<span class="text-xs font-black uppercase tracking-[0.2em] text-on-surface-variant block mb-3">Invite by Email</span>
+<div class="flex gap-3">
+<input class="flex-1 bg-[#333333] border-2 border-black rounded-2xl px-5 py-3 text-white placeholder-slate-500 focus:ring-4 focus:ring-secondary/50 outline-none transition-all" placeholder="colleague@syncspace.io" type="email"/>
+<button class="bg-primary px-4 py-3 border-2 border-black rounded-2xl text-white neo-shadow-hover active:translate-y-1 transition-all">
+<span class="material-symbols-outlined scale-110" data-icon="send">send</span>
+</button>
+</div>
+</label>
+</div>
+</section>
+<!-- Dangerous Settings Panel -->
+<section class="bg-[#333333] border-2 border-black p-8 rounded-3xl neo-shadow text-white">
+<h3 class="text-2xl font-headline font-extrabold uppercase tracking-tight mb-6 text-error-container">Critical Zone</h3>
+<div class="space-y-8">
+<div>
+<p class="font-bold text-lg mb-2">Board Export</p>
+<p class="text-sm text-slate-400 mb-4">Download all assets and board metadata as a .JSON file.</p>
+<button class="w-full py-4 border-2 border-white rounded-2xl text-sm font-black tracking-widest hover:bg-white hover:text-black transition-all">EXPORT PACKAGE</button>
+</div>
+<div>
+<p class="font-bold text-lg mb-2">Archive Project</p>
+<p class="text-sm text-slate-400 mb-4">Project will be removed from your active dashboard but kept in storage.</p>
+<button class="w-full py-4 border-2 border-tertiary-container text-tertiary-container rounded-2xl text-sm font-black tracking-widest hover:bg-tertiary-container hover:text-black transition-all">ARCHIVE BOARD</button>
+</div>
+<div class="pt-6 border-t border-white/20">
+<p class="font-bold text-lg mb-2 text-error-container">Permanent Deletion</p>
+<p class="text-sm text-slate-400 mb-4">Once deleted, there is no recovery. All data will be purged.</p>
+<button class="w-full py-5 bg-error border-2 border-black rounded-2xl text-lg font-black tracking-widest neo-shadow-hover active:translate-y-1 transition-all">DELETE PROJECT</button>
+</div>
+</div>
+</section>
+<!-- Board Metadata -->
+<section class="bg-tertiary-container border-2 border-black p-8 rounded-3xl neo-shadow">
+<h3 class="text-sm font-black uppercase tracking-[0.3em] mb-6">Board Analytics</h3>
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-white/50 border-2 border-black p-4 rounded-xl">
+<p class="text-[10px] uppercase font-black text-slate-600 tracking-wider">Total Cards</p>
+<p class="text-3xl font-black">124</p>
+</div>
+<div class="bg-white/50 border-2 border-black p-4 rounded-xl">
+<p class="text-[10px] uppercase font-black text-slate-600 tracking-wider">Storage</p>
+<p class="text-3xl font-black">2.4<span class="text-lg">GB</span></p>
+</div>
+<div class="bg-white/50 border-2 border-black p-4 rounded-xl">
+<p class="text-[10px] uppercase font-black text-slate-600 tracking-wider">Last Edit</p>
+<p class="text-2xl font-black leading-tight">2m ago</p>
+</div>
+<div class="bg-white/50 border-2 border-black p-4 rounded-xl">
+<p class="text-[10px] uppercase font-black text-slate-600 tracking-wider">Created</p>
+<p class="text-2xl font-black leading-tight">Jan 12</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Decoration -->
+<div class="fixed top-0 right-0 w-[800px] h-[800px] bg-primary opacity-5 -z-10 blur-[150px] rounded-full"></div>
+<div class="fixed bottom-0 left-80 w-[600px] h-[600px] bg-secondary opacity-5 -z-10 blur-[150px] rounded-full"></div>
+</body></html>

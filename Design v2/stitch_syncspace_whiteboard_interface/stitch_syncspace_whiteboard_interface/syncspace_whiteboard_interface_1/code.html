@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncSpace | Refined Whiteboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-fixed": "#403300",
+              "on-surface": "#3b391c",
+              "primary-fixed": "#ff6cb4",
+              "surface-container": "#fbf5c5",
+              "background": "#fffbff",
+              "primary-container": "#ff6cb4",
+              "surface-container-low": "#fffae1",
+              "secondary-dim": "#00607e",
+              "on-primary-fixed-variant": "#5b0037",
+              "primary-fixed-dim": "#f05ea6",
+              "on-tertiary-container": "#574600",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#4a002c",
+              "tertiary-fixed-dim": "#e9c016",
+              "surface-dim": "#ebe4ac",
+              "on-background": "#3b391c",
+              "error": "#c12048",
+              "surface-bright": "#fffbff",
+              "tertiary-fixed": "#f8ce2a",
+              "on-primary": "#ffffff",
+              "outline": "#86825f",
+              "primary-dim": "#a41e69",
+              "surface": "#fffbff",
+              "on-tertiary": "#ffffff",
+              "on-error": "#ffffff",
+              "tertiary-container": "#f8ce2a",
+              "tertiary": "#796200",
+              "inverse-primary": "#fd68b1",
+              "inverse-tertiary": "#6b5600",
+              "surface-container-highest": "#f0eab4",
+              "on-surface-variant": "#696545",
+              "outline-variant": "#bfba94",
+              "on-secondary-fixed-variant": "#005773",
+              "error-container": "#f74b6d",
+              "secondary-fixed-dim": "#66d0ff",
+              "inverse-surface": "#100f00",
+              "on-secondary": "#ffffff",
+              "secondary": "#006d8f",
+              "surface-tint": "#b42c76",
+              "inverse-on-surface": "#a29e79",
+              "on-secondary-container": "#004d67",
+              "error-dim": "#a70138",
+              "on-tertiary-fixed-variant": "#624f00",
+              "surface-variant": "#f0eab4",
+              "secondary-fixed": "#94dbff",
+              "on-primary-fixed": "#000000",
+              "on-error-container": "#510017",
+              "secondary-container": "#94dbff",
+              "on-secondary-fixed": "#00394d",
+              "primary": "#b42c76",
+              "surface-container-high": "#f6f0bc"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bg-dotted-grid {
+            background-image: radial-gradient(circle, #bfba94 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body overflow-hidden h-screen w-screen">
+<!-- TopAppBar -->
+<header class="bg-[#fffbff] dark:bg-slate-900 flex justify-between items-center w-full px-6 py-4 docked full-width top-0 border-b-2 border-black dark:border-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-50">
+<div class="flex items-center gap-8">
+<span class="font-['Epilogue'] font-extrabold tracking-tighter text-2xl text-[#b42c76] dark:text-[#ff6cb4]">SyncSpace</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-[#b42c76] border-b-4 border-[#b42c76] pb-1 font-['Epilogue'] font-extrabold tracking-tight hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">Boards</a>
+<a class="text-slate-600 dark:text-slate-400 font-semibold font-['Epilogue'] tracking-tight hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">Templates</a>
+<a class="text-slate-600 dark:text-slate-400 font-semibold font-['Epilogue'] tracking-tight hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-all" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-lg border-2 border-black hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none bg-surface-container-lowest">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+<button class="p-2 rounded-lg border-2 border-black hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none bg-surface-container-lowest">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full border-2 border-black overflow-hidden shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+<img alt="User profile" data-alt="Close-up portrait of a stylish creative professional woman with vibrant accessories and a confident expression in a bright studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3ukkV0qfoUh7ZwerD_m136a3rOffBsVUIS3XRzTVuJHz07gOO79jnXYjoMCUwgzYlwyRtdbBJsL2JAvZyLuOJPnczMzmFzZpEVcqLH_53AFy2SgIVpL95gffLJ9X-VMLO1V1ojNdX_ifDLvw9Iv88UHtkH0CpU1gIXONZ9GH29aEwe3_tBmNejUEsQ8z-pQ5rGS0BqKsp1JatJPK4cHkadjcXy8mE_v8Nb_wQS38rp6hZfWzpK2urdxpQd7OZzQbhOe-Rog9IBUi9"/>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<main class="relative w-full h-[calc(100vh-76px)] bg-dotted-grid overflow-hidden">
+<!-- Example Whiteboard Elements (Neo-Brutalist Pop Art Style) -->
+<div class="absolute top-20 left-40 w-80 h-48 bg-secondary-container border-2 border-black rounded-xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] p-6 rotate-2 flex flex-col justify-center items-center text-center">
+<h2 class="font-headline text-2xl mb-2 text-on-secondary-container">Strategic Vision 2024</h2>
+<p class="font-body font-semibold">"Build for the creators, not just the editors."</p>
+</div>
+<div class="absolute top-80 left-20 w-40 h-40 bg-tertiary-container border-2 border-black rounded-full shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] -rotate-3 flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl" data-icon="lightbulb">lightbulb</span>
+</div>
+<div class="absolute top-60 left-[500px] w-96 border-2 border-black rounded-xl overflow-hidden shadow-[12px_12px_0px_0px_rgba(180,44,118,1)]">
+<img alt="Moodboard sample" data-alt="Abstract vibrant geometric composition with high contrast colors and bold shapes reflecting a modern pop art aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIb6gGc9fFqMdMvao8tq4F0A7FwbxGiCJJ-RZtoUOPJ6lcu6AEG9u-YRoWpbpCdWOSMMDBNZtiu7p4rQYU_G_PiLatIEXXd4KZgBmu8BPFH7B2IkXOT8wyApPwJ1snc1tmMXY3MqRoa2ri_So1G3G2fH4WN2lrA1JSnjqMDgzUc6Vd5Cg0qkC8bW-hYfidRvbduQzJ6ISYSC0ExQH3VeoCN71Lywy0Z6JxQ6pIFw_wudSFsm0Bt_kj-dh_j15HLWHTzezr7Yo9L-8p"/>
+</div>
+<!-- Connection Line Representation -->
+<svg class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-40">
+<path d="M280 180 Q 400 300 500 280" fill="none" stroke="black" stroke-dasharray="8 8" stroke-width="3"></path>
+</svg>
+<!-- SideNavBar (Properties Panel) -->
+<aside class="bg-[#333333] fixed right-0 top-24 h-[calc(100vh-8rem)] w-72 border-l-2 border-black rounded-l-3xl flex flex-col p-6 z-40 shadow-2xl backdrop-blur-md">
+<div class="mb-8">
+<h3 class="font-['Inter'] font-bold text-[#f8ce2a] text-lg uppercase tracking-wider">Properties</h3>
+<p class="text-slate-400 text-sm font-semibold">Element Styling</p>
+</div>
+<div class="space-y-6 flex-1 overflow-y-auto pr-2">
+<!-- Stroke -->
+<div>
+<label class="flex items-center gap-2 font-['Inter'] font-semibold text-white mb-2">
+<span class="material-symbols-outlined text-[#ff6cb4] text-sm" data-icon="line_weight">line_weight</span>
+                        Stroke
+                    </label>
+<div class="flex gap-2">
+<button class="flex-1 h-10 bg-slate-800 border-2 border-black rounded-xl text-white font-bold hover:bg-slate-700 transition-colors">2px</button>
+<button class="flex-1 h-10 bg-[#ff6cb4] border-2 border-black rounded-xl text-white font-bold">4px</button>
+<button class="flex-1 h-10 bg-slate-800 border-2 border-black rounded-xl text-white font-bold hover:bg-slate-700 transition-colors">8px</button>
+</div>
+</div>
+<!-- Fill -->
+<div>
+<label class="flex items-center gap-2 font-['Inter'] font-semibold text-white mb-2 text-[#ff6cb4]">
+<span class="material-symbols-outlined text-sm" data-icon="format_color_fill">format_color_fill</span>
+                        Fill
+                    </label>
+<div class="grid grid-cols-4 gap-2">
+<div class="w-full aspect-square bg-[#b42c76] border-2 border-black rounded-lg cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="w-full aspect-square bg-[#006d8f] border-2 border-black rounded-lg cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="w-full aspect-square bg-[#f8ce2a] border-2 border-black rounded-lg cursor-pointer hover:scale-110 transition-transform"></div>
+<div class="w-full aspect-square bg-white border-2 border-black rounded-lg cursor-pointer hover:scale-110 transition-transform"></div>
+</div>
+</div>
+<!-- Opacity -->
+<div>
+<label class="flex items-center gap-2 font-['Inter'] font-semibold text-white mb-2">
+<span class="material-symbols-outlined text-[#ff6cb4] text-sm" data-icon="opacity">opacity</span>
+                        Opacity
+                    </label>
+<input class="w-full accent-[#ff6cb4] bg-slate-800 rounded-lg appearance-none h-2 cursor-pointer" type="range"/>
+<div class="flex justify-between text-[10px] text-slate-500 mt-1 font-bold">
+<span>0%</span>
+<span>100%</span>
+</div>
+</div>
+<!-- Layers -->
+<div>
+<label class="flex items-center gap-2 font-['Inter'] font-semibold text-white mb-2">
+<span class="material-symbols-outlined text-[#ff6cb4] text-sm" data-icon="layers">layers</span>
+                        Layers
+                    </label>
+<div class="space-y-2">
+<div class="flex items-center gap-3 p-2 bg-slate-800 border-2 border-black rounded-xl text-slate-200 text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="image">image</span>
+<span>Moodboard_01.jpg</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-slate-700 border-2 border-[#ff6cb4] rounded-xl text-[#ff6cb4] text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="pentagon">pentagon</span>
+<span>Idea Circle</span>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full bg-[#94dbff] text-[#00394d] font-bold py-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[0px] active:translate-y-[0px] active:shadow-none transition-all">
+                Export Asset
+            </button>
+</aside>
+<!-- BottomNavBar (Toolbar) -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex gap-2 items-center bg-[#fffbff] dark:bg-slate-900 rounded-2xl border-2 border-black dark:border-white px-4 py-2 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+<!-- Select -->
+<button class="group flex flex-col items-center gap-1 bg-[#ff6cb4] text-white rounded-xl px-4 py-2 border-2 border-black scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="near_me" style="font-variation-settings: 'FILL' 1;">near_me</span>
+<span class="font-['Inter'] font-bold text-xs uppercase">Select</span>
+</button>
+<!-- Draw -->
+<button class="group flex flex-col items-center gap-1 text-black dark:text-white px-4 py-2 hover:bg-[#94dbff] rounded-xl transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+<span class="font-['Inter'] font-bold text-xs uppercase">Draw</span>
+</button>
+<!-- Shapes -->
+<button class="group flex flex-col items-center gap-1 text-black dark:text-white px-4 py-2 hover:bg-[#94dbff] rounded-xl transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="pentagon">pentagon</span>
+<span class="font-['Inter'] font-bold text-xs uppercase">Shapes</span>
+</button>
+<!-- Text -->
+<button class="group flex flex-col items-center gap-1 text-black dark:text-white px-4 py-2 hover:bg-[#94dbff] rounded-xl transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="title">title</span>
+<span class="font-['Inter'] font-bold text-xs uppercase">Text</span>
+</button>
+<!-- Media -->
+<button class="group flex flex-col items-center gap-1 text-black dark:text-white px-4 py-2 hover:bg-[#94dbff] rounded-xl transition-colors scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span class="font-['Inter'] font-bold text-xs uppercase">Media</span>
+</button>
+</nav>
+<!-- Floating Zoom Control -->
+<div class="fixed bottom-8 left-8 flex items-center bg-surface-container-highest border-2 border-black rounded-xl p-2 gap-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<button class="p-1 hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined" data-icon="remove">remove</span></button>
+<span class="font-bold text-sm">82%</span>
+<button class="p-1 hover:bg-surface-container-low rounded-lg transition-colors"><span class="material-symbols-outlined" data-icon="add">add</span></button>
+</div>
+</main>
+</body></html>

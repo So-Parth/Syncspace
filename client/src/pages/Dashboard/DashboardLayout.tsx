@@ -1,213 +1,92 @@
-import { useEffect, useState, useRef } from 'react';
-import { Search, Bell, Settings, Menu, Plus, Star, Clock, FileText, Users, Trash2, ChevronUp, User, LogOut, Target } from 'lucide-react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import './Memphis.css';
+import './NeoPopBrutalism.css';
 
 export const DashboardLayout = () => {
-  const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
-  const profileMenuRef = useRef<HTMLDivElement>(null);
+    const navigate = useNavigate();
 
-  useEffect(() => {
-    const userStr = localStorage.getItem('user');
-    if (userStr) {
-      setUser(JSON.parse(userStr));
-    }
-  }, []);
-
-  // Close profile menu when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
-        setProfileMenuOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const navItems = [
-    { to: '/dashboard/recent', icon: Clock, label: 'Recent' },
-    { to: '/dashboard/goals', icon: Target, label: 'Goals' },
-    { to: '/dashboard/drafts', icon: FileText, label: 'Drafts' },
-    { to: '/dashboard/shared', icon: Users, label: 'Shared with me' },
-    { to: '/dashboard/starred', icon: Star, label: 'Starred' },
-    { to: '/dashboard/trash', icon: Trash2, label: 'Trash' },
-  ];
-
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    navigate('/login');
-  };
-
-  return (
-    <div className="flex w-screen h-screen overflow-hidden font-inter" style={{ background: '#FFFACD' }}>
-      
-      {/* SIDEBAR */}
-      <aside className={`
-        w-64 bg-white border-r-2 border-black flex-shrink-0 flex flex-col h-full z-20
-        fixed md:relative
-        transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:translate-x-0
-        transition-transform duration-200
-      `}>
-        {/* Logo */}
-        <div className="p-5 flex items-center gap-3">
-          <div className="w-8 h-8 text-yellow-500">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path fillRule="evenodd" clipRule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor"/>
-            </svg>
-          </div>
-          <h1 className="text-xl font-bold text-gray-900 tracking-tight">SyncSpace</h1>
-        </div>
-
-        {/* Nav Items */}
-        <nav className="flex flex-col gap-2 px-3 mt-4">
-          {navItems.map(item => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => `
-                flex items-center gap-3 px-3 py-2.5 rounded-lg font-medium text-sm transition-colors
-                ${isActive 
-                  ? 'bg-pink-100 text-pink-600 border-2 border-pink-400' 
-                  : 'text-gray-700 hover:bg-gray-100'
-                }
-              `}
-            >
-              <item.icon size={20} />
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {/* User Profile with Menu */}
-        <div className="mt-auto p-4 border-t-2 border-gray-200 relative" ref={profileMenuRef}>
-          {/* Dropdown Menu */}
-          {profileMenuOpen && (
-            <div className="absolute bottom-full left-4 right-4 mb-2 bg-white rounded-xl border-2 border-gray-200 shadow-lg overflow-hidden z-50">
-              <button
-                onClick={() => {
-                  setProfileMenuOpen(false);
-                  navigate('/dashboard/profile');
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-              >
-                <User size={18} />
-                Edit Profile
-              </button>
-              <button
-                onClick={() => {
-                  setProfileMenuOpen(false);
-                  navigate('/dashboard/settings');
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors border-t border-gray-100"
-              >
-                <Settings size={18} />
-                Account Settings
-              </button>
-              <button
-                onClick={() => {
-                  setProfileMenuOpen(false);
-                  handleLogout();
-                }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors border-t border-gray-100"
-              >
-                <LogOut size={18} />
-                Sign Out
-              </button>
-            </div>
-          )}
-
-          {/* Profile Button */}
-          <div 
-            onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-            className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 cursor-pointer"
-          >
-            <div 
-              className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-pink-400 border-2 border-black flex-shrink-0 flex items-center justify-center text-white font-bold text-sm"
-            >
-              {user?.name?.charAt(0)?.toUpperCase() || 'U'}
-            </div>
-            <div className="flex flex-col overflow-hidden flex-1">
-              <p className="text-sm font-semibold text-gray-900 truncate">{user?.name || 'User'}</p>
-              <p className="text-xs text-gray-500 truncate">{user?.email || 'user@example.com'}</p>
-            </div>
-            <ChevronUp 
-              size={18} 
-              className={`text-gray-400 transition-transform ${profileMenuOpen ? '' : 'rotate-180'}`}
-            />
-          </div>
-        </div>
-      </aside>
-
-      {/* Mobile Sidebar Overlay */}
-      {sidebarOpen && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-10 md:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-
-      {/* MAIN CONTENT */}
-      <main className="flex-1 flex flex-col h-full min-w-0" style={{ background: '#FFFACD' }}>
-        
-        {/* HEADER */}
-        <header className="flex items-center justify-between gap-4 px-6 py-3 bg-white border-b-2 border-black sticky top-0 z-10">
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden p-2 text-gray-900"
-            onClick={() => setSidebarOpen(!sidebarOpen)}
-          >
-            <Menu size={24} />
-          </button>
-
-          {/* Search Bar */}
-          <div className="flex-1 max-w-2xl">
-            <div className="flex w-full h-11 items-center rounded-full bg-gray-200 border-2 border-transparent focus-within:border-pink-400 focus-within:bg-white transition-all">
-              <div className="pl-4 flex items-center justify-center text-gray-500">
-                <Search size={20} />
+    return (
+        <div className="bg-ss-surface text-ss-on-surface font-body selection:bg-ss-primary-container selection:text-ss-on-primary-container min-h-screen">
+          {/* TopNavBar */}
+          <header className="bg-[#fffbff] flex justify-between items-center w-full px-6 py-4 fixed top-0 z-50 border-b-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            <div className="flex flex-1 items-center gap-8">
+              <span className="text-2xl font-black text-[#b42c76] italic font-headline tracking-tight leading-none pt-1 cursor-pointer" onClick={() => navigate('/dashboard/recent')}>SyncSpace</span>
+              
+              <div className="hidden md:flex items-center gap-6">
+                <NavLink to="/dashboard/recent" className={({ isActive }) => `font-bold font-headline transition-all hover:-translate-y-[2px] ${isActive ? 'text-[#b42c76] border-b-4 border-[#b42c76] pb-1' : 'text-slate-600'}`}>Dashboard</NavLink>
+                <NavLink to="/dashboard/projects" className={({ isActive }) => `font-bold font-headline transition-all hover:-translate-y-[2px] ${isActive ? 'text-[#b42c76] border-b-4 border-[#b42c76] pb-1' : 'text-slate-600'}`}>Projects</NavLink>
+                <NavLink to="/dashboard/team" className={({ isActive }) => `font-bold font-headline transition-all hover:-translate-y-[2px] ${isActive ? 'text-[#b42c76] border-b-4 border-[#b42c76] pb-1' : 'text-slate-600'}`}>Team</NavLink>
               </div>
-              <input 
-                type="text"
-                className="w-full h-full bg-transparent border-none focus:ring-0 text-gray-900 placeholder:text-gray-500 px-3 text-base font-medium outline-none"
-                placeholder="Search boards, templates, and people..."
-              />
             </div>
-          </div>
+            
+            <div className="flex items-center gap-4">
+              <button className="material-symbols-outlined p-2 hover:bg-ss-surface-container-high rounded-full transition-colors hidden sm:block">notifications</button>
+              <button 
+                onClick={() => navigate('/dashboard/projects?new=true')}
+                className="bg-[#b42c76] text-white px-4 py-2 rounded-xl border-2 border-black font-headline font-extrabold shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all hidden sm:block"
+              >
+                New Project
+              </button>
+              <img alt="User profile" className="w-10 h-10 rounded-full border-2 border-black object-cover cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxQL10TTq6tBjA0R_5r7CQ1xF33UmU428euXo7RYeffWRVaMzwUvQN3yaYnlORIBh6oQkgAqXH40aYG_gEy97jBuIUr43-KIGAx-oEQRPJXBvcASn8Fl4Dw0fHQt-xKgc2iBszemV8OBoMfDbagriOTyX7AWDcU_1HOOG0VBiDx9UZKh0zfgM_FSWMvBjKX8vspssoL-ztEYraqZJUtTAGKEJz3EIQ-BUmQsOu8GQ7e5KIgBmnVzbdAiIsyX-5e9eN6ynvjiLIhDIv" onClick={() => navigate('/dashboard/profile')} />
+            </div>
+          </header>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-3">
-            <button className="hidden sm:flex h-10 px-5 items-center justify-center bg-gradient-to-r from-cyan-400 to-cyan-500 hover:from-cyan-500 hover:to-cyan-600 text-white text-sm font-bold rounded-full transition-all shadow-md hover:shadow-lg">
-              Upgrade Plan
-            </button>
-            <button className="flex w-10 h-10 items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 transition-colors relative shadow-sm bg-white border border-gray-200">
-              <Bell size={20} />
-              <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
-            </button>
-            <button className="flex w-10 h-10 items-center justify-center rounded-full hover:bg-gray-100 text-gray-700 transition-colors shadow-sm bg-white border border-gray-200">
-              <Settings size={20} />
-            </button>
+          <div className="flex pt-[72px] h-screen overflow-hidden">
+            {/* SideNavBar */}
+            <aside className="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-[#fffae1] w-64 border-r-2 border-black pt-24 hidden xl:flex shrink-0">
+                <div className="mb-8">
+                  <h2 className="font-headline text-xl font-extrabold text-black">SyncSpace</h2>
+                  <p className="font-label text-xs font-semibold uppercase tracking-wider text-slate-500">Creative Workspace</p>
+                </div>
+                
+                <nav className="flex-1 space-y-2">
+                  <NavLink to="/dashboard/recent" className={({ isActive }) => `flex items-center rounded-full px-4 py-3 font-label text-xs font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-[#ff6cb4] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'text-black hover:bg-[#f6f0bc]'}`}>
+                      <span className="material-symbols-outlined mr-3">dashboard</span>
+                      Dashboard
+                  </NavLink>
+                  <NavLink to="/dashboard/projects" className={({ isActive }) => `flex items-center rounded-full px-4 py-3 font-label text-xs font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-[#ff6cb4] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'text-black hover:bg-[#f6f0bc]'}`}>
+                      <span className="material-symbols-outlined mr-3">tactic</span>
+                      Projects
+                  </NavLink>
+                  <NavLink to="/dashboard/settings" className={({ isActive }) => `flex items-center rounded-full px-4 py-3 font-label text-xs font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-[#ff6cb4] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'text-black hover:bg-[#f6f0bc]'}`}>
+                      <span className="material-symbols-outlined mr-3">settings</span>
+                      Board Settings
+                  </NavLink>
+                  <NavLink to="/dashboard/team" className={({ isActive }) => `flex items-center rounded-full px-4 py-3 font-label text-xs font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-[#ff6cb4] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'text-black hover:bg-[#f6f0bc]'}`}>
+                      <span className="material-symbols-outlined mr-3">group</span>
+                      Team
+                  </NavLink>
+                  <NavLink to="/dashboard/reports" className={({ isActive }) => `flex items-center rounded-full px-4 py-3 font-label text-xs font-semibold uppercase tracking-wider transition-colors ${isActive ? 'bg-[#ff6cb4] text-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]' : 'text-black hover:bg-[#f6f0bc]'}`}>
+                      <span className="material-symbols-outlined mr-3">bar_chart</span>
+                      Reports
+                  </NavLink>
+                </nav>
+                
+                <button className="mt-4 mb-8 bg-white border-2 border-black p-3 rounded-xl font-headline font-bold text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-black w-full text-center">
+                    Invite Member
+                </button>
+                
+                <div className="border-t-2 border-black/10 pt-4 space-y-2">
+                  <a className="flex items-center text-black px-4 py-2 hover:bg-[#f6f0bc] rounded-full transition-colors font-label text-xs font-semibold uppercase tracking-wider" href="#">
+                      <span className="material-symbols-outlined mr-3">archive</span>
+                      Archive
+                  </a>
+                  <button onClick={() => navigate('/login')} className="w-full flex items-center text-black px-4 py-2 hover:bg-[#f6f0bc] rounded-full transition-colors font-label text-xs font-semibold uppercase tracking-wider text-left">
+                      <span className="material-symbols-outlined mr-3">logout</span>
+                      Logout
+                  </button>
+                </div>
+            </aside>
+            
+            {/* Main Content Component Rendered Through Outlet */}
+            <main className="flex-1 xl:ml-64 bg-ss-surface neo-grid p-6 lg:p-12 h-full overflow-y-auto w-full">
+              <Outlet />
+            </main>
           </div>
-        </header>
-
-        {/* SCROLLABLE CONTENT */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="max-w-[1200px] mx-auto p-6 md:p-8 flex flex-col gap-8 pb-24">
-            <Outlet />
-          </div>
+          
+          {/* Global Floating Action Button */}
+          <button onClick={() => navigate('/dashboard/projects?new=true')} className="fixed bottom-8 right-8 w-16 h-16 bg-[#b42c76] text-white rounded-full border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center hover:translate-x-[-4px] hover:translate-y-[-4px] hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all z-50">
+            <span className="material-symbols-outlined text-3xl font-bold" style={{fontVariationSettings: "'wght' 700"}}>add</span>
+          </button>
         </div>
-
-        {/* FAB */}
-        <button 
-          onClick={() => navigate('/board/new')}
-          className="fixed bottom-8 right-8 w-14 h-14 bg-cyan-400 text-white rounded-full shadow-lg hover:shadow-xl hover:bg-cyan-500 transition-all flex items-center justify-center z-50 group border-2 border-black"
-        >
-          <Plus size={28} className="group-hover:rotate-90 transition-transform duration-200" />
-        </button>
-      </main>
-    </div>
-  );
+    );
 };

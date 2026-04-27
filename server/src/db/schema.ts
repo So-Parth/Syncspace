@@ -38,9 +38,11 @@ export const goals = pgTable('goals', {
   description: text('description'),
   status: varchar('status', { length: 30 }).default('not_started'), // 'not_started' | 'in_progress' | 'done' | 'on_hold'
   priority: varchar('priority', { length: 20 }).default('medium'), // 'low' | 'medium' | 'high' | 'urgent'
+  health: varchar('health', { length: 20 }).default('stable'), // 'stable' | 'at_risk' | 'delayed'
   dueDate: timestamp('due_date'),
   ownerId: integer('owner_id').references(() => users.id).notNull(),
   progress: integer('progress').default(0), // 0-100 percentage
+  isArchived: boolean('is_archived').default(false),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
@@ -64,10 +66,14 @@ export const tasks = pgTable('tasks', {
   description: text('description'),
   status: varchar('status', { length: 20 }).default('todo'),
   priority: varchar('priority', { length: 20 }),
+  taskType: varchar('task_type', { length: 20 }).default('feature'),
+  storyPoints: integer('story_points').default(0),
   assigneeId: integer('assignee_id').references(() => users.id),
   dueDate: timestamp('due_date'),
   position: integer('position').notNull().default(0),
   labels: jsonb('labels').$type<string[]>().default([]),
+  checklist: jsonb('checklist').default([]), // For Subtasks
+  isArchived: boolean('is_archived').default(false),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
@@ -81,6 +87,7 @@ export const boards = pgTable('boards', {
   content: jsonb('content').default([]), // Stores Konva shapes
   thumbnail: text('thumbnail'), // Base64 or URL
   isPublic: boolean('is_public').default(false),
+  isArchived: boolean('is_archived').default(false),
   lastEdited: timestamp('last_edited').defaultNow(),
   createdAt: timestamp('created_at').defaultNow(),
 });
@@ -118,6 +125,18 @@ export const workspaceInvites = pgTable('workspace_invites', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+// ACTIVITIES TABLE (Audit Log / Recent Activity)
+export const activities = pgTable('activities', {
+  id: serial('id').primaryKey(),
+  workspaceId: integer('workspace_id').references(() => workspaces.id).notNull(),
+  userId: integer('user_id').references(() => users.id).notNull(),
+  action: varchar('action', { length: 255 }).notNull(),
+  entityType: varchar('entity_type', { length: 50 }).notNull(), // 'goal', 'task', 'board', 'workspace'
+  entityId: integer('entity_id').notNull(),
+  metadata: jsonb('metadata'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
 // TYPE EXPORTS
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -139,3 +158,6 @@ export type TaskComment = typeof taskComments.$inferSelect;
 export type NewTaskComment = typeof taskComments.$inferInsert;
 export type WorkspaceInvite = typeof workspaceInvites.$inferSelect;
 export type NewWorkspaceInvite = typeof workspaceInvites.$inferInsert;
+export type Activity = typeof activities.$inferSelect;
+export type NewActivity = typeof activities.$inferInsert;
+

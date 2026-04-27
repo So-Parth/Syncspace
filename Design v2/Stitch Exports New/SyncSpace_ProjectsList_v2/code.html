@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-lg {
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+        .neo-shadow-hover:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+        }
+        .grain-overlay {
+            position: relative;
+        }
+        .grain-overlay::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#66d0ff",
+              "on-secondary-fixed-variant": "#005773",
+              "tertiary-fixed-dim": "#e9c016",
+              "surface-dim": "#ebe4ac",
+              "primary-fixed-dim": "#f05ea6",
+              "on-tertiary-container": "#574600",
+              "on-tertiary-fixed-variant": "#624f00",
+              "on-tertiary-fixed": "#403300",
+              "on-surface-variant": "#696545",
+              "surface-container-highest": "#f0eab4",
+              "primary-fixed": "#ff6cb4",
+              "on-primary": "#ffffff",
+              "error-dim": "#a70138",
+              "on-secondary-container": "#004d67",
+              "on-secondary": "#ffffff",
+              "primary": "#b42c76",
+              "error-container": "#f74b6d",
+              "secondary-container": "#94dbff",
+              "tertiary-container": "#f8ce2a",
+              "surface-variant": "#f0eab4",
+              "inverse-on-surface": "#a29e79",
+              "primary-container": "#ff6cb4",
+              "secondary-dim": "#00607e",
+              "primary-dim": "#a41e69",
+              "inverse-primary": "#fd68b1",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-fixed-variant": "#5b0037",
+              "tertiary-dim": "#6b5600",
+              "secondary-fixed": "#94dbff",
+              "surface-container-high": "#f6f0bc",
+              "surface": "#fffbff",
+              "outline": "#86825f",
+              "surface-container": "#fbf5c5",
+              "background": "#fffbff",
+              "inverse-surface": "#100f00",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#000000",
+              "on-error": "#ffffff",
+              "outline-variant": "#bfba94",
+              "on-error-container": "#510017",
+              "on-primary-container": "#4a002c",
+              "secondary": "#006d8f",
+              "surface-container-low": "#fffae1",
+              "tertiary-fixed": "#f8ce2a",
+              "on-background": "#3b391c",
+              "error": "#c12048",
+              "tertiary": "#796200",
+              "on-surface": "#3b391c",
+              "surface-tint": "#b42c76",
+              "on-secondary-fixed": "#00394d",
+              "surface-bright": "#fffbff"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 z-40 bg-[#fffae1] w-64 border-r-2 border-black">
+<div class="mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary border-2 border-black neo-shadow flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">sync</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold text-black uppercase tracking-tighter italic">SyncSpace</h1>
+<p class="font-label text-[10px] font-semibold uppercase tracking-wider text-primary">Creative Workspace</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center text-black px-4 py-3 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Dashboard
+            </a>
+<!-- Active State: Projects -->
+<a class="flex items-center bg-[#ff6cb4] text-white rounded-full px-4 py-3 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">tactic</span>
+                Projects
+            </a>
+<a class="flex items-center text-black px-4 py-3 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Board Settings
+            </a>
+<a class="flex items-center text-black px-4 py-3 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+                Team
+            </a>
+<a class="flex items-center text-black px-4 py-3 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3">bar_chart</span>
+                Reports
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t-2 border-black/10 space-y-2">
+<button class="w-full bg-secondary text-white font-bold py-3 rounded-xl border-2 border-black neo-shadow neo-shadow-hover transition-all mb-4 text-xs uppercase tracking-widest">
+                Invite Member
+            </button>
+<a class="flex items-center text-black px-4 py-2 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3">archive</span>
+                Archive
+            </a>
+<a class="flex items-center text-black px-4 py-2 hover:bg-[#f6f0bc] rounded-full transition-colors font-label font-semibold uppercase tracking-wider text-xs" href="#">
+<span class="material-symbols-outlined mr-3 text-error">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen grain-overlay">
+<!-- TopNavBar Component -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-8 py-4 bg-background border-b-2 border-black neo-shadow">
+<div class="flex items-center flex-1 max-w-md">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-black">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-2 border-black rounded-xl focus:ring-0 focus:border-primary transition-all font-body font-semibold" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r-2 border-black pr-6">
+<button class="material-symbols-outlined text-black hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-black hover:text-primary transition-colors">settings</button>
+<button class="material-symbols-outlined text-black hover:text-primary transition-colors">help</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="font-headline font-extrabold text-primary hover:underline transition-all">Support</button>
+<button class="bg-primary text-white px-6 py-2 rounded-xl border-2 border-black neo-shadow neo-shadow-hover active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all font-headline font-extrabold tracking-tight">
+                        New Project
+                    </button>
+<img alt="User profile" class="w-10 h-10 rounded-full border-2 border-black neo-shadow object-cover" data-alt="Close-up professional portrait of a creative director in a brightly lit studio with a minimalist artistic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl4eULpk_ht-csTrkY2dQL415o1WTKmzz0c7z6kLx5qmCb3irCKSZ1t2iE27u_TGFOZbIoxIzmcytgyBKBnGYwuzV5IohtSdoPSkmJQy5x0L8HfpYuPwdsoQX237KHCXT1VBqnY682OtOCmJr8BFSasdT0cqYotOzdPm6_6hbioVs-zGdxTauv4MuRocRDYGf-Xj2ba1N8czu9kbuTJXyYhmBCcgrZRAiCQ1UuZPyN-LeIuCKUa91NQQDtIWDnn7QRK7pNpQzI5ajU"/>
+</div>
+</div>
+</header>
+<!-- Project List View -->
+<div class="p-8">
+<div class="mb-10 flex justify-between items-end">
+<div>
+<nav class="flex gap-2 mb-4">
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-black uppercase px-2 py-1 border-2 border-black neo-shadow">Workspace</span>
+<span class="text-[10px] font-black uppercase px-2 py-1 text-black/40">/</span>
+<span class="text-[10px] font-black uppercase px-2 py-1 text-black">Active Projects</span>
+</nav>
+<h2 class="text-5xl font-headline font-black tracking-tighter text-black italic">
+                        The Project Board
+                    </h2>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border-2 border-black rounded-xl neo-shadow font-bold text-sm">
+<span class="material-symbols-outlined">filter_list</span> Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white border-2 border-black rounded-xl neo-shadow font-bold text-sm">
+<span class="material-symbols-outlined">sort</span> Sort
+                    </button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="bg-white border-2 border-black neo-shadow-lg rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b-2 border-black">
+<th class="px-6 py-4 font-headline font-extrabold uppercase tracking-tight text-sm">Project Name</th>
+<th class="px-6 py-4 font-headline font-extrabold uppercase tracking-tight text-sm">Status</th>
+<th class="px-6 py-4 font-headline font-extrabold uppercase tracking-tight text-sm">Lead</th>
+<th class="px-6 py-4 font-headline font-extrabold uppercase tracking-tight text-sm">Due Date</th>
+<th class="px-6 py-4 font-headline font-extrabold uppercase tracking-tight text-sm">Health</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y-2 divide-black/5">
+<!-- Project Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary-container border-2 border-black neo-shadow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<span class="font-headline font-extrabold text-lg group-hover:text-primary transition-colors">Neo-Brutalist UI Kit</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-secondary-container text-on-secondary-container font-black text-[10px] uppercase px-3 py-1.5 rounded-full border-2 border-black">In Progress</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full border-2 border-black object-cover" data-alt="Headshot of a smiling young man with glasses in a modern office setting, bright natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTWfsUrwpejxwDOh1zMItPQB_vkVJR_JdDMIXUkB3pMbwdV8SIHgeK-jDt3sPtASiGjncmch_LO8qq9WN5fe4qb_AITXDQypj2ZGMpHOtYk9fBGEc7cwxQIGR1Eqvzlm5pjYMCUYiJtkf2dMiH7HUiVlEwARzLzKs8PwIvb_4iazn4a5QLSOkE_6jhllOhu96TiQyNSX4gk77Bt3vzBYYrwVJDFOlc9OLJecMAddSAU6yHb2ld6w3GM3frIcHgySWpB3wcIwQX-yk6"/>
+<span class="font-bold text-sm">Marcus Chen</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-sm text-black/60">Oct 24, 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-green-500 rounded-full border-2 border-black"></div>
+<span class="font-bold text-xs uppercase">Stable</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-black/40 hover:text-black transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Project Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-tertiary-container border-2 border-black neo-shadow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">campaign</span>
+</div>
+<span class="font-headline font-extrabold text-lg group-hover:text-primary transition-colors">Brand Refresh 2024</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-tertiary-container text-on-tertiary-container font-black text-[10px] uppercase px-3 py-1.5 rounded-full border-2 border-black">Planning</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full border-2 border-black object-cover" data-alt="Close up portrait of a confident woman with curly hair, vibrant colorful background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-5Shlcg9uhxM_0ANZLQqOxVjpwQ8TxJYAtoKJl9Bqf-TXzsY8BkG6Sp692eG5_2slH4MV4zQ3zFHfAPFLUEKSDLYi3c8pYxXL20fkXWUsKUqgnU1yvpxh5yphqgflTbgM2pL_NvKoPbPsYDpFij8bjprU89JtpIk-XWhPFANz74oWEgKaZfhQ4azw76g9zMhRBZ0l93G5jsV_N4zUuka4giAxHHQGUaz7F9aU0InRcKgpyBiy5pjjmhBSOW5nawi6CO_Vpa8UA6zo"/>
+<span class="font-bold text-sm">Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-sm text-black/60">Nov 12, 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-yellow-400 rounded-full border-2 border-black"></div>
+<span class="font-bold text-xs uppercase">At Risk</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-black/40 hover:text-black transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Project Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-secondary-container border-2 border-black neo-shadow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</div>
+<span class="font-headline font-extrabold text-lg group-hover:text-primary transition-colors">E-commerce Flow</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-primary-container text-on-primary-container font-black text-[10px] uppercase px-3 py-1.5 rounded-full border-2 border-black">Review</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full border-2 border-black object-cover" data-alt="Professional man in a turtleneck with a creative, thinking expression against a solid gray background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKw7S17R_BM8TwQcPnhhyTXJxsM1ot9RdENFF4T-txtWQVRf_b0cB2nJMhOF7h8a4PLlZO2RRtZGL7OYBp_9LFjF81b4-yzQtQiK9p1SYSqwdJyoGrv7fXdQsWivedYU4cUvjlmN5a9Wie9_sycfz8Frj5oIiILv0TtnJiWBfp9MtuvAWMbGEVLItAvHo7TW_8KJ93mikvx7CGtgZ5o4aULnxVUi_Z_rV8utWAJK3dCYg0OkghpHzeoOhrSqFPCjPAzzdg4MiX0IOz"/>
+<span class="font-bold text-sm">Alex Rivera</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-sm text-black/60">Oct 18, 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-red-500 rounded-full border-2 border-black"></div>
+<span class="font-bold text-xs uppercase">Delayed</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-black/40 hover:text-black transition-colors">more_vert</button>
+</td>
+</tr>
+<!-- Project Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-surface-variant border-2 border-black neo-shadow rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<span class="font-headline font-extrabold text-lg group-hover:text-primary transition-colors">API Integration</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="bg-gray-100 text-black font-black text-[10px] uppercase px-3 py-1.5 rounded-full border-2 border-black">Complete</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full border-2 border-black object-cover" data-alt="Close-up of a smiling man with a beard and stylish hair, warm evening sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUnrcGq4sAVFceSL5PJCEgKbNJBoxEYq1Nlhuk7rc2NkFYj44TZEaRLZOVo_GeHsYusVCcVlRydNP-mTzcMKA7F6fh76OccihP_qLtwEeY2MvSyVEf3EDwC2S5HT9Y70B6O_oMrWhRO5g6zfD7qkv6tOC5Hd3NUWLarKjxwiBUxN_5qgKuLKunDQ9QgArHLSF4oDq4AquCnJWwYeUa0qyOijRuqXVd4mkonj7B7hHNglaXGmq50CG9b896Q-ev_h7QsOxVkKGQ2_sB"/>
+<span class="font-bold text-sm">David Kim</span>
+</div>
+</td>
+<td class="px-6 py-5 font-bold text-sm text-black/60">Oct 05, 2024</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-green-500 rounded-full border-2 border-black"></div>
+<span class="font-bold text-xs uppercase">Stable</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="material-symbols-outlined text-black/40 hover:text-black transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Dashboard Stats / Asymmetric Layout -->
+<div class="mt-12 grid grid-cols-12 gap-8">
+<div class="col-span-12 md:col-span-8 bg-surface-container-low border-2 border-black neo-shadow rounded-xl p-8 grain-overlay">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-2xl font-headline font-black tracking-tight uppercase italic mb-2">Workspace Velocity</h3>
+<p class="text-sm font-bold text-black/60">Performance over the last 30 days</p>
+</div>
+<span class="bg-primary text-white text-[10px] font-black uppercase px-3 py-1 border-2 border-black neo-shadow">Live Data</span>
+</div>
+<!-- Mock Graph Representation -->
+<div class="h-48 flex items-end gap-3 px-4">
+<div class="flex-1 bg-secondary border-2 border-black neo-shadow h-[40%]"></div>
+<div class="flex-1 bg-primary border-2 border-black neo-shadow h-[70%]"></div>
+<div class="flex-1 bg-tertiary border-2 border-black neo-shadow h-[55%]"></div>
+<div class="flex-1 bg-secondary border-2 border-black neo-shadow h-[90%]"></div>
+<div class="flex-1 bg-primary border-2 border-black neo-shadow h-[65%]"></div>
+<div class="flex-1 bg-tertiary border-2 border-black neo-shadow h-[80%]"></div>
+<div class="flex-1 bg-secondary border-2 border-black neo-shadow h-[45%]"></div>
+<div class="flex-1 bg-primary border-2 border-black neo-shadow h-[95%]"></div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 flex flex-col gap-8">
+<div class="bg-primary border-2 border-black neo-shadow rounded-xl p-6 text-white relative overflow-hidden group">
+<div class="relative z-10">
+<span class="material-symbols-outlined text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<h4 class="text-xl font-headline font-black uppercase tracking-tight mb-1">Upgrade Pro</h4>
+<p class="text-xs font-bold opacity-80 mb-6">Unlock unlimited boards and advanced reporting.</p>
+<button class="w-full bg-white text-primary border-2 border-black neo-shadow py-3 rounded-xl font-black text-xs uppercase tracking-widest group-hover:-translate-y-1 transition-all">Get Unlimited</button>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-on-primary-container/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+<div class="bg-[#f0eab4] border-2 border-black neo-shadow rounded-xl p-6 flex flex-col justify-between">
+<div>
+<h4 class="font-headline font-black uppercase tracking-tight text-black italic">Recent Activity</h4>
+<div class="mt-4 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary border border-black"></div>
+<p class="text-[10px] font-bold">Sarah updated <span class="underline italic">Brand Refresh</span></p>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary border border-black"></div>
+<p class="text-[10px] font-bold">New member joined the <span class="underline italic">Team</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white border-4 border-black neo-shadow-lg rounded-full flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

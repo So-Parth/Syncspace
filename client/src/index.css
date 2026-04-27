@@ -1,17 +1,46 @@
+/* ═══════════════════════════════════════════════════
+   SyncSpace V2 — Neo-Pop Brutalism Foundation
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Google Fonts ─── */
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.neo-grid {
+    background-image: radial-gradient(#bfba94 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.grainy {
+    position: relative;
+}
+.grainy::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuBAvnzHVA6L6phwv-0pHQz2ZhouLTOTE1Rh77x7wd0sU_ErlvnXS1OL50FjGDai0ysH8Vcf7kO5WvyH6KALKJ_MXjxk4bqIf45ci9abD62dmZsm5rNsCCvAKNe9Ddi-_f1eYEb1wAPIjfxUBBmFJbLXykyFPAaLxFc95RafW59g7yDcFi8NsEK7qQQEGAY_u9pZIpzYmf47lGOybocTwrCFk2n_VcPamPzawAdgv2cPhVqdpR2vVHvEKiFiuVWuV69Cg5OCZVh6JrmN);
+}
+
+/* ─── Base Resets ─── */
 :root {
-  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  /* Force Light Mode Default for now to ensure consistency */
   color-scheme: light;
-  color: #111827; /* gray-900 */
-  background-color: #ffffff;
-
+  color: #3b391c;
+  background-color: #fffbff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,21 +49,237 @@
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center; /* Helper for centering if needed, but standard block flow is usually better for apps */
   min-width: 320px;
   min-height: 100vh;
-  background-color: #ffffff; /* Explicit white background */
+  background-color: #fffbff;
 }
 
-/* Reset buttons to default to avoid transparent backgrounds on some browsers */
+#root {
+  min-height: 100vh;
+}
+
+/* ─── Neo-Brutalist Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #fffbff;
+  border-left: 2px solid black;
+}
+::-webkit-scrollbar-thumb {
+  background: #b42c76;
+  border: 2px solid black;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a41e69;
+}
+
+/* ─── Form Element Resets ─── */
 button {
-  background-color: transparent; 
   cursor: pointer;
 }
 
-/* Ensure inputs have readable text by default */
 input, textarea, select {
-  color: #111827;
-  background-color: #ffffff;
+  color: #3b391c;
+}
+
+/* ═══════════════════════════════════════════════════
+   COMPONENT LAYER — Reusable Neo-Pop Classes
+   ═══════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* ─── Neo-Brutalist Card ─── */
+  .neo-card {
+    @apply bg-white border-neo border-black rounded-neo shadow-neo;
+  }
+  .neo-card-flat {
+    @apply bg-white border-neo border-black rounded-neo;
+  }
+  .neo-card-heavy {
+    @apply bg-white border-neo-thick border-black rounded-neo shadow-neo-lg;
+  }
+
+  /* ─── Neo-Brutalist Buttons ─── */
+  .neo-btn {
+    @apply px-5 py-2.5 font-headline font-black text-sm uppercase tracking-label
+           border-neo border-black rounded-neo shadow-neo
+           transition-all duration-150 ease-neo
+           hover:-translate-y-0.5 hover:-translate-x-0.5
+           active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+  .neo-btn-primary {
+    @apply neo-btn bg-ss-primary text-white;
+  }
+  .neo-btn-secondary {
+    @apply neo-btn bg-ss-secondary text-white;
+  }
+  .neo-btn-tertiary {
+    @apply neo-btn bg-ss-tertiary-container text-black;
+  }
+  .neo-btn-ghost {
+    @apply neo-btn bg-white text-black;
+  }
+  .neo-btn-danger {
+    @apply neo-btn bg-ss-error text-white;
+  }
+  .neo-btn-dark {
+    @apply neo-btn bg-black text-white;
+  }
+
+  /* ─── Floating Action Button ─── */
+  .neo-fab {
+    @apply w-14 h-14 rounded-full border-neo border-black shadow-neo
+           flex items-center justify-center
+           transition-all duration-150 ease-neo
+           hover:scale-110 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none;
+  }
+
+  /* ─── Inputs ─── */
+  .neo-input {
+    @apply w-full px-4 py-3 bg-ss-panel-surface text-white placeholder-white/40
+           border-neo border-black rounded-neo
+           focus:outline-none focus:ring-2 focus:ring-ss-secondary
+           font-body text-sm;
+  }
+  .neo-input-light {
+    @apply w-full px-4 py-3 bg-white text-ss-on-background
+           border-neo border-black rounded-neo
+           focus:outline-none focus:ring-2 focus:ring-ss-primary
+           font-body text-sm;
+  }
+
+  /* ─── Chip / Badge ─── */
+  .neo-chip {
+    @apply px-3 py-1.5 text-xs font-black uppercase tracking-label
+           border-neo border-black rounded-full;
+  }
+  .neo-chip-pink {
+    @apply neo-chip bg-ss-primary-container text-ss-on-primary-container;
+  }
+  .neo-chip-cyan {
+    @apply neo-chip bg-ss-secondary-container text-ss-on-secondary-container;
+  }
+  .neo-chip-yellow {
+    @apply neo-chip bg-ss-tertiary-container text-ss-on-tertiary-container;
+  }
+
+  /* ─── Section Heading ─── */
+  .neo-heading {
+    @apply font-headline font-black text-black tracking-editorial;
+  }
+  .neo-label {
+    @apply font-label font-black text-xs uppercase tracking-ultra text-black/50;
+  }
+
+  /* ─── Dark Panel (Properties / Sidebar) ─── */
+  .neo-panel-dark {
+    @apply bg-ss-panel border-l-neo-thick border-black;
+  }
+
+  /* ─── Status Indicators ─── */
+  .neo-status-in-progress {
+    @apply neo-chip bg-ss-primary-container text-ss-on-primary-container;
+  }
+  .neo-status-planning {
+    @apply neo-chip bg-ss-secondary-container text-ss-on-secondary-container;
+  }
+  .neo-status-review {
+    @apply neo-chip bg-ss-tertiary-container text-ss-on-tertiary-container;
+  }
+  .neo-status-complete {
+    @apply neo-chip bg-ss-surface-container-highest text-ss-on-surface;
+  }
+
+  /* ─── Toggle / Switch ─── */
+  .neo-toggle {
+    @apply w-12 h-7 rounded-full border-neo border-black cursor-pointer
+           transition-colors duration-200 relative;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   UTILITY LAYER — Special Effects
+   ═══════════════════════════════════════════════════ */
+
+@layer utilities {
+
+  /* ─── Canvas Grid (Dot pattern for whiteboard) ─── */
+  .canvas-grid {
+    background-image: radial-gradient(#bfba94 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* ─── Noise Texture (2% grain overlay) ─── */
+  .noise-texture {
+    position: relative;
+  }
+  .noise-texture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* ─── Handwritten / Annotation feel ─── */
+  .handwritten {
+    font-family: 'Epilogue', sans-serif;
+    transform: rotate(-2deg);
+  }
+
+  /* ─── Neo-Brutalist Divider ─── */
+  .neo-divider {
+    @apply w-full h-[3px] bg-black/10 rounded-full;
+  }
+  .neo-divider-thick {
+    @apply w-full h-1 bg-black rounded-full;
+  }
+
+  /* ─── Pattern: Dot Grid (Card covers) ─── */
+  .pattern-dots {
+    background-image: radial-gradient(circle, #b42c76 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+  .pattern-dots-subtle {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* ─── Pattern: Grid Lines ─── */
+  .pattern-grid {
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* ─── Pattern: Diagonal Stripes ─── */
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(180,44,118,0.08) 10px,
+      rgba(180,44,118,0.08) 20px
+    );
+  }
+
+  /* ─── Glassmorphism (for floating panels) ─── */
+  .neo-glass {
+    background: rgba(246, 240, 188, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* ─── Selection Colors ─── */
+  ::selection {
+    background-color: #ff6cb4;
+    color: white;
+  }
 }

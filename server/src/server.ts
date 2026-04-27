@@ -14,7 +14,7 @@ import crypto from 'crypto';
 import { config, validateConfig } from './config/env';
 import { handleConnection } from './handlers/socketHandler';
 import { db } from './db';
-import { users, boards, boardPermissions, workspaces, workspaceMembers, goals, kanbanColumns, tasks, taskComments, workspaceInvites } from './db/schema';
+import { users, boards, boardPermissions, workspaces, workspaceMembers, goals, kanbanColumns, tasks, taskComments, workspaceInvites, activities } from './db/schema';
 import { authMiddleware, optionalAuthMiddleware, AuthenticatedRequest } from './middleware/authMiddleware';
 
 // --- INITIALIZATION ---
@@ -22,6 +22,22 @@ function startServer(): void {
   try { validateConfig(); } catch (error) { process.exit(1); }
   
   const app = express();
+
+  // Helper for logging activities
+  const logActivity = async (workspaceId: number, userId: number, action: string, entityType: string, entityId: number, metadata?: any) => {
+    try {
+      await db.insert(activities).values({
+        workspaceId,
+        userId,
+        action,
+        entityType,
+        entityId,
+        metadata
+      });
+    } catch (err) {
+      console.error('[ActivityLog] Failed to log activity:', err);
+    }
+  };
   
   // --- MIDDLEWARE ---
   
@@ -401,6 +417,38 @@ function startServer(): void {
   // WORKSPACES API
   // ============================================
 
+  // GET workspace activities
+  app.get('/api/workspaces/:workspaceId/activities', authMiddleware, async (req: AuthenticatedRequest, res) => {
+    try {
+      const workspaceId = Number(req.params.workspaceId);
+      const limit = Number(req.query.limit) || 50;
+      
+      const feed = await db.select({
+        id: activities.id,
+        action: activities.action,
+        entityType: activities.entityType,
+        entityId: activities.entityId,
+        metadata: activities.metadata,
+        createdAt: activities.createdAt,
+        user: {
+          id: users.id,
+          name: users.name,
+          email: users.email
+        }
+      })
+      .from(activities)
+      .leftJoin(users, eq(activities.userId, users.id))
+      .where(eq(activities.workspaceId, workspaceId))
+      .orderBy(desc(activities.createdAt))
+      .limit(limit);
+      
+      res.json(feed);
+    } catch (err: any) {
+      console.error('[Activities] Error:', err.message);
+      res.status(500).json({ error: 'Failed to fetch activities' });
+    }
+  });
+
   // GET all workspaces for user
   app.get('/api/workspaces', authMiddleware, async (req: AuthenticatedRequest, res) => {
     try {
@@ -449,17 +497,37 @@ function startServer(): void {
   // GOALS API
   // ============================================
 
-  // GET all goals in workspace
+  // GET all active (non-archived) goals in workspace
   app.get('/api/workspaces/:workspaceId/goals', authMiddleware, async (req: AuthenticatedRequest, res) => {
     try {
       const workspaceId = Number(req.params.workspaceId);
+      const includeArchived = req.query.archived === 'true';
+      
+      const conditions = includeArchived
+        ? eq(goals.workspaceId, workspaceId)
+        : and(eq(goals.workspaceId, workspaceId), eq(goals.isArchived, false));
+      
       const allGoals = await db.select().from(goals)
-        .where(eq(goals.workspaceId, workspaceId))
+        .where(conditions!)
         .orderBy(desc(goals.createdAt));
       res.json(allGoals);
     } catch (err: any) {
       console.error('[Goals] Error:', err.message);
       res.status(500).json({ error: 'Failed to fetch goals' });
+    }
+  });
+
+  // GET archived goals in workspace
+  app.get('/api/workspaces/:workspaceId/goals/archived', authMiddleware, async (req: AuthenticatedRequest, res) => {
+    try {
+      const workspaceId = Number(req.params.workspaceId);
+      const archivedGoals = await db.select().from(goals)
+        .where(and(eq(goals.workspaceId, workspaceId), eq(goals.isArchived, true)))
+        .orderBy(desc(goals.updatedAt));
+      res.json(archivedGoals);
+    } catch (err: any) {
+      console.error('[Goals] Archived error:', err.message);
+      res.status(500).json({ error: 'Failed to fetch archived goals' });
     }
   });
 
@@ -483,6 +551,8 @@ function startServer(): void {
         res.status(500).json({ error: 'Failed to create goal' });
         return;
       }
+      
+      await logActivity(workspaceId, req.user!.id, 'created', 'goal', goal.id, { title: goal.title });
       
       // Create default Kanban columns for the goal
       const defaultColumns = ['To Do', 'In Progress', 'Done'];
@@ -518,6 +588,9 @@ function startServer(): void {
       if (progress !== undefined) updateData.progress = progress;
       
       const [updated] = await db.update(goals).set(updateData).where(eq(goals.id, goalId)).returning();
+      if (updated) {
+        await logActivity(updated.workspaceId, req.user!.id, 'updated', 'goal', updated.id, updateData);
+      }
       res.json(updated);
     } catch (err: any) {
       console.error('[Goals] Update error:', err.message);
@@ -525,16 +598,48 @@ function startServer(): void {
     }
   });
 
+  // ARCHIVE/UNARCHIVE goal
+  app.put('/api/goals/:id/archive', authMiddleware, async (req: AuthenticatedRequest, res) => {
+    try {
+      const goalId = Number(req.params.id);
+      const { archived } = req.body; // true = archive, false = unarchive
+      
+      const [updated] = await db.update(goals)
+        .set({ isArchived: archived, updatedAt: new Date() })
+        .where(eq(goals.id, goalId))
+        .returning();
+      
+      if (!updated) {
+        res.status(404).json({ error: 'Goal not found' });
+        return;
+      }
+      
+      await logActivity(updated.workspaceId, req.user!.id, archived ? 'archived' : 'unarchived', 'goal', updated.id, { title: updated.title });
+      res.json(updated);
+    } catch (err: any) {
+      console.error('[Goals] Archive error:', err.message);
+      res.status(500).json({ error: 'Failed to archive goal' });
+    }
+  });
+
   // DELETE goal
   app.delete('/api/goals/:id', authMiddleware, async (req: AuthenticatedRequest, res) => {
     try {
       const goalId = Number(req.params.id);
+      // Get goal first to grab workspaceId
+      const [goal] = await db.select().from(goals).where(eq(goals.id, goalId));
+      if (!goal) {
+        res.status(404).json({ error: 'Goal not found' });
+        return;
+      }
       // Delete related tasks first
       await db.delete(tasks).where(eq(tasks.goalId, goalId));
       // Delete columns
       await db.delete(kanbanColumns).where(eq(kanbanColumns.goalId, goalId));
       // Delete goal
       await db.delete(goals).where(eq(goals.id, goalId));
+      
+      await logActivity(goal.workspaceId, req.user!.id, 'deleted', 'goal', goal.id, { title: goal.title });
       res.json({ success: true });
     } catch (err: any) {
       console.error('[Goals] Delete error:', err.message);

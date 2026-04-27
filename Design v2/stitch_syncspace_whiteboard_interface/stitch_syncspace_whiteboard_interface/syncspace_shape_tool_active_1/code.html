@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SyncSpace - Canvas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@800;900&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#f6f0bc",
+              "surface-dim": "#ebe4ac",
+              "on-secondary-fixed": "#00394d",
+              "secondary": "#006d8f",
+              "secondary-container": "#94dbff",
+              "surface-tint": "#b42c76",
+              "primary-fixed-dim": "#f05ea6",
+              "tertiary-container": "#f8ce2a",
+              "tertiary": "#796200",
+              "secondary-dim": "#00607e",
+              "on-tertiary-container": "#574600",
+              "surface-bright": "#fffbff",
+              "on-primary": "#ffffff",
+              "inverse-on-surface": "#a29e79",
+              "surface-container-low": "#fffae1",
+              "on-secondary-container": "#004d67",
+              "inverse-surface": "#100f00",
+              "on-tertiary-fixed-variant": "#624f00",
+              "error-container": "#f74b6d",
+              "primary": "#b42c76",
+              "secondary-fixed-dim": "#66d0ff",
+              "surface-container-highest": "#f0eab4",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#4a002c",
+              "outline-variant": "#bfba94",
+              "tertiary-fixed": "#f8ce2a",
+              "background": "#fffbff",
+              "inverse-primary": "#fd68b1",
+              "secondary-fixed": "#94dbff",
+              "on-primary-fixed-variant": "#5b0037",
+              "outline": "#86825f",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#ff6cb4",
+              "surface-container": "#fbf5c5",
+              "primary-container": "#ff6cb4",
+              "primary-dim": "#a41e69",
+              "tertiary-fixed-dim": "#e9c016",
+              "on-error-container": "#510017",
+              "on-error": "#ffffff",
+              "surface-variant": "#f0eab4",
+              "on-surface-variant": "#696545",
+              "on-secondary-fixed-variant": "#005773",
+              "on-tertiary": "#ffffff",
+              "error-dim": "#a70138",
+              "on-background": "#3b391c",
+              "surface": "#fffbff",
+              "on-surface": "#3b391c",
+              "on-primary-fixed": "#000000",
+              "tertiary-dim": "#6b5600",
+              "on-tertiary-fixed": "#403300",
+              "error": "#c12048"
+            },
+            fontFamily: {
+              "headline": ["Epilogue"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .canvas-grid {
+            background-image: radial-gradient(#bfba94 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#f9f6f5] dark:bg-slate-900 border-b-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#333333] dark:text-white tracking-tighter font-headline">SyncSpace</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-[#333333] dark:text-slate-300 font-headline font-bold tracking-tight hover:text-[#ff6cb4] transition-colors" href="#">Projects</a>
+<a class="text-[#a8226c] border-b-2 border-[#a8226c] pb-1 font-headline font-bold tracking-tight" href="#">Canvas</a>
+<a class="text-[#333333] dark:text-slate-300 font-headline font-bold tracking-tight hover:text-[#ff6cb4] transition-colors" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-[#333333] hover:text-[#ff6cb4] transition-colors"><span class="material-symbols-outlined" data-icon="share">share</span></button>
+<button class="p-2 text-[#333333] hover:text-[#ff6cb4] transition-colors"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<div class="w-10 h-10 rounded-full border-2 border-black overflow-hidden bg-surface-container-highest">
+<img alt="User profile avatar" data-alt="close-up portrait of a professional designer with creative lighting and a minimal studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo_ixfRP9yTYZHjWLWPFUwOtjmLAVDK9SzcUHXyOfdCFqVDtzRXavWzNgs-L0w8Jq9Tm5t-jC6wwICsUxbIrnxrG7jPdxuv3AoFVCT1hsByb2b2y0dmnntAgHC8galP5JW4Cf0s54gmcJ6SeBT2u_0sMWrZR_8ukldEHjkPh857RvW7ZF-25R-GFyc6_x4nZ-AM7UGnS3WofYyIRydqUFiYY2cdPRcwSsRSQz1GsPWvb9LqRwQEM2MG-QLYcsv3fZvf1FLqaTf7Clg"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas Area -->
+<main class="relative w-full h-screen pt-20 pb-24 pr-80 canvas-grid bg-surface">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Neo-Brutalist Geometric Shapes -->
+<div class="relative w-full h-full flex items-center justify-center gap-12 pointer-events-auto">
+<!-- Active Selected Shape -->
+<div class="w-64 h-64 bg-primary border-4 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center transform -rotate-3 hover:rotate-0 transition-transform cursor-pointer relative">
+<div class="absolute -top-3 -left-3 w-6 h-6 bg-white border-2 border-black"></div>
+<div class="absolute -top-3 -right-3 w-6 h-6 bg-white border-2 border-black"></div>
+<div class="absolute -bottom-3 -left-3 w-6 h-6 bg-white border-2 border-black"></div>
+<div class="absolute -bottom-3 -right-3 w-6 h-6 bg-white border-2 border-black"></div>
+<span class="text-white font-headline text-4xl">BOLD</span>
+</div>
+<div class="w-48 h-48 bg-tertiary-container border-4 border-black rounded-full shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center cursor-pointer hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
+<span class="text-on-tertiary-container font-headline text-2xl">CORE</span>
+</div>
+<div class="w-80 h-32 bg-secondary border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center rotate-6 cursor-pointer">
+<span class="text-white font-headline text-3xl tracking-widest">STRUCTURE</span>
+</div>
+</div>
+</div>
+</main>
+<!-- SideNavBar (Properties Panel) -->
+<aside class="fixed right-0 top-0 h-full w-80 bg-[#333333] border-l-2 border-black flex flex-col pt-20 z-40">
+<div class="p-6 border-b-2 border-black/50">
+<div class="flex items-center gap-3 mb-1">
+<span class="material-symbols-outlined text-[#ff6cb4]" data-icon="tune">tune</span>
+<h2 class="text-white font-bold font-headline text-lg">Properties</h2>
+</div>
+<p class="text-slate-400 text-xs uppercase tracking-widest font-semibold">Element Editor</p>
+</div>
+<!-- Property Controls -->
+<div class="flex-1 overflow-y-auto p-6 space-y-8">
+<!-- Fill Section -->
+<section>
+<label class="block text-[#ff6cb4] text-[10px] font-bold uppercase tracking-widest mb-4">Fill Color</label>
+<div class="flex items-center gap-3 bg-[#1a1a1a] p-3 rounded-xl border-2 border-black">
+<div class="w-8 h-8 rounded-lg border-2 border-white bg-[#b42c76]"></div>
+<input class="bg-transparent text-white font-mono text-sm border-none focus:ring-0 w-full" type="text" value="#B42C76"/>
+<span class="text-slate-500 text-xs">100%</span>
+</div>
+</section>
+<!-- Stroke Section -->
+<section>
+<label class="block text-[#ff6cb4] text-[10px] font-bold uppercase tracking-widest mb-4">Stroke weight</label>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<input class="w-full h-1 bg-black rounded-lg appearance-none cursor-pointer accent-[#ff6cb4]" type="range"/>
+<span class="bg-[#1a1a1a] text-white px-3 py-1 rounded border border-black font-mono text-xs">4px</span>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 bg-[#a8226c] text-white text-xs font-bold rounded-lg border-2 border-black">Solid</button>
+<button class="flex-1 py-2 bg-[#1a1a1a] text-slate-400 text-xs font-bold rounded-lg border-2 border-black">Dashed</button>
+</div>
+</div>
+</section>
+<!-- Corner Radius -->
+<section>
+<label class="block text-[#ff6cb4] text-[10px] font-bold uppercase tracking-widest mb-4">Corner radius</label>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-[#1a1a1a] p-3 rounded-xl border-2 border-black flex items-center justify-between">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="rounded_corner">rounded_corner</span>
+<input class="bg-transparent text-white font-mono text-right text-sm border-none focus:ring-0 w-12" type="text" value="0px"/>
+</div>
+<div class="bg-[#1a1a1a] p-3 rounded-xl border-2 border-black flex items-center justify-between">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="aspect_ratio">aspect_ratio</span>
+<input class="bg-transparent text-white font-mono text-right text-sm border-none focus:ring-0 w-12" disabled="" type="text" value="1:1"/>
+</div>
+</div>
+</section>
+<!-- Effects / Shadow -->
+<section>
+<label class="block text-[#ff6cb4] text-[10px] font-bold uppercase tracking-widest mb-4">Shadow Effects</label>
+<div class="space-y-3">
+<div class="flex items-center justify-between bg-[#1a1a1a] p-3 rounded-xl border-2 border-black">
+<span class="text-white text-sm">Hard Drop Shadow</span>
+<div class="w-10 h-5 bg-[#ff6cb4] rounded-full relative cursor-pointer">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-[#1a1a1a] p-2 rounded-lg border border-black">
+<span class="text-[8px] text-slate-500 block uppercase">X Offset</span>
+<span class="text-white font-mono text-xs">12px</span>
+</div>
+<div class="bg-[#1a1a1a] p-2 rounded-lg border border-black">
+<span class="text-[8px] text-slate-500 block uppercase">Y Offset</span>
+<span class="text-white font-mono text-xs">12px</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Tab Bar in SideNav -->
+<div class="mt-auto flex border-t-2 border-black">
+<button class="flex-1 py-4 flex flex-col items-center gap-1 bg-[#a8226c] text-white">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Properties</span>
+</button>
+<button class="flex-1 py-4 flex flex-col items-center gap-1 text-slate-400 hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Layers</span>
+</button>
+<button class="flex-1 py-4 flex flex-col items-center gap-1 text-slate-400 hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Assets</span>
+</button>
+<button class="flex-1 py-4 flex flex-col items-center gap-1 text-slate-400 hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+<span class="text-[9px] font-bold uppercase tracking-tighter">Comments</span>
+</button>
+</div>
+</aside>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 flex gap-2 p-2 mb-8 bg-white dark:bg-[#333333] rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+<button class="flex flex-col items-center justify-center text-[#333333] dark:text-white p-3 hover:bg-[#fef8c3] transition-all">
+<span class="material-symbols-outlined" data-icon="near_me">near_me</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Select</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#333333] dark:text-white p-3 hover:bg-[#fef8c3] transition-all">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Draw</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-[#26e6ff] text-black rounded-lg p-3 border-2 border-black scale-95 duration-100">
+<span class="material-symbols-outlined" data-icon="category" style="font-variation-settings: 'FILL' 1;">category</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Shapes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#333333] dark:text-white p-3 hover:bg-[#fef8c3] transition-all">
+<span class="material-symbols-outlined" data-icon="sticky_note_2">sticky_note_2</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Notes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#333333] dark:text-white p-3 hover:bg-[#fef8c3] transition-all">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+<span class="font-['Inter'] font-semibold text-[10px] uppercase tracking-wider">Media</span>
+</button>
+</nav>
+<!-- Contextual FAB - suppressed for Canvas tool focus -->
+</body></html>
