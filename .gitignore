@@ -5,10 +5,16 @@ node_modules/
 dist/
 build/
 
-# Environment variables
+# Environment variables — never commit real secrets
 .env
 .env.local
 .env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+# Allow the example template to be committed
+!.env.example
+!**/.env.example
 
 # IDE
 .vscode/
