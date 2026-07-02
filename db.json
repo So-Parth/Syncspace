@@ -1,0 +1,144 @@
+{
+  "boards": [
+    {
+      "id": "proj-1",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:11:43.309Z",
+      "updatedAt": "2026-07-02T07:11:43.309Z"
+    },
+    {
+      "id": "proj-1",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:11:43.321Z",
+      "updatedAt": "2026-07-02T07:11:43.321Z"
+    },
+    {
+      "id": "demo",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:34:18.626Z",
+      "updatedAt": "2026-07-02T07:34:18.626Z"
+    },
+    {
+      "id": "demo",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:34:18.632Z",
+      "updatedAt": "2026-07-02T07:34:18.632Z"
+    },
+    {
+      "id": "demo",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:37:50.371Z",
+      "updatedAt": "2026-07-02T07:37:50.371Z"
+    },
+    {
+      "id": "demo",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:37:50.375Z",
+      "updatedAt": "2026-07-02T07:37:50.375Z"
+    },
+    {
+      "id": "proj-5",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:39:08.403Z",
+      "updatedAt": "2026-07-02T07:39:08.403Z"
+    },
+    {
+      "id": "proj-5",
+      "title": "Untitled Whiteboard",
+      "ownerId": 1,
+      "content": [],
+      "isPublic": true,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:39:08.407Z",
+      "updatedAt": "2026-07-02T07:39:08.407Z"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "My Workspace",
+      "type": "personal",
+      "ownerId": 1,
+      "id": 1,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:28:41.905Z",
+      "updatedAt": "2026-07-02T07:28:41.905Z"
+    },
+    {
+      "name": "My Workspace",
+      "type": "personal",
+      "ownerId": 1,
+      "id": 2,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:29:35.418Z",
+      "updatedAt": "2026-07-02T07:29:35.418Z"
+    },
+    {
+      "name": "My Workspace",
+      "type": "personal",
+      "ownerId": 1,
+      "id": 3,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:29:35.426Z",
+      "updatedAt": "2026-07-02T07:29:35.426Z"
+    },
+    {
+      "name": "My Workspace",
+      "type": "personal",
+      "ownerId": 1,
+      "id": 4,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:29:59.394Z",
+      "updatedAt": "2026-07-02T07:29:59.394Z"
+    },
+    {
+      "name": "My Workspace",
+      "type": "personal",
+      "ownerId": 1,
+      "id": 5,
+      "isArchived": false,
+      "is_archived": false,
+      "createdAt": "2026-07-02T07:29:59.398Z",
+      "updatedAt": "2026-07-02T07:29:59.398Z"
+    }
+  ]
+}

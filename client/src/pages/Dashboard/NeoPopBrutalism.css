@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════════
+   SyncSpace V2 — Neo-Pop Brutalism Patterns
+   Replaces Memphis patterns with branded aesthetic
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Pattern 1: Pink Gradient / Hero Banner ─── */
+.neo-pattern-hero {
+  background: linear-gradient(135deg, #b42c76 0%, #ff6cb4 50%, #f05ea6 100%);
+}
+
+/* ─── Pattern 2: Cream Canvas (default workspace) ─── */
+.neo-pattern-canvas {
+  background-color: #fffae1;
+  background-image: radial-gradient(#bfba94 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ─── Pattern 3: Cyan Gradient ─── */
+.neo-pattern-cyan {
+  background: linear-gradient(135deg, #006d8f 0%, #94dbff 100%);
+}
+
+/* ─── Pattern 4: Yellow Accent ─── */
+.neo-pattern-yellow {
+  background: linear-gradient(135deg, #796200 0%, #f8ce2a 60%, #e9c016 100%);
+}
+
+/* ─── Pattern 5: Dark Panel Gradient ─── */
+.neo-pattern-dark {
+  background: linear-gradient(180deg, #1a1a1a 0%, #222222 100%);
+}
+
+/* ─── Pattern 6: Pink Dots on Cream ─── */
+.neo-pattern-dots-pink {
+  background-color: #fffae1;
+  background-image: radial-gradient(circle, #ff6cb4 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* ─── Pattern 7: Cyan Grid on White ─── */
+.neo-pattern-grid-cyan {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(0,109,143,0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,109,143,0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ─── Pattern 8: Yellow Zigzag ─── */
+.neo-pattern-zigzag {
+  background-color: #f8ce2a;
+  background-image:
+    linear-gradient(135deg, rgba(0,0,0,0.06) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(0,0,0,0.06) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(0,0,0,0.06) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(0,0,0,0.06) 25%, transparent 25%);
+  background-size: 20px 20px;
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+}
+
+/* ─── Pattern covers for Kanban cards ─── */
+.neo-cover-dots {
+  background-color: #f6f0bc;
+  background-image: radial-gradient(circle, #b42c76 1px, transparent 1px);
+  background-size: 10px 10px;
+  height: 48px;
+  border-bottom: 2px solid black;
+}
+.neo-cover-grid {
+  background-color: #94dbff;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+  height: 48px;
+  border-bottom: 2px solid black;
+}
+.neo-cover-stripes {
+  background-color: #f8ce2a;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 6px,
+    rgba(0,0,0,0.06) 6px,
+    rgba(0,0,0,0.06) 12px
+  );
+  height: 48px;
+  border-bottom: 2px solid black;
+}
+.neo-cover-solid-pink {
+  background-color: #ff6cb4;
+  height: 48px;
+  border-bottom: 2px solid black;
+}
+
+/* ─── Mood Style Previews (Board Creation) ─── */
+.mood-default {
+  background-color: #fffae1;
+}
+.mood-earthy {
+  background-color: #d4c5a9;
+}
+.mood-forest {
+  background-color: #d6e8d0;
+}
+.mood-ocean {
+  background-color: #d0e8f2;
+}
+
+/* ─── Health Indicators ─── */
+.health-stable {
+  @apply w-2.5 h-2.5 rounded-full bg-green-500;
+}
+.health-at-risk {
+  @apply w-2.5 h-2.5 rounded-full bg-yellow-500;
+}
+.health-delayed {
+  @apply w-2.5 h-2.5 rounded-full bg-red-500;
+}
+
+/* ─── Legacy compat: keep font-inter class ─── */
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}

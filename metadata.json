@@ -1,0 +1,6 @@
+{
+  "name": "SyncSpace",
+  "description": "Real-time collaborative hub and Agile workspace tracker with visual board, templates, and interactive project planning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
